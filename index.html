@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version 1.02d -->
+<!-- Version 01.00.00 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -582,6 +582,49 @@
       white-space: nowrap;
     }
 
+    /* ── PHONE TICKETS (CALL / TEXT) ─────────────────────── */
+    .ticket-phone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      white-space: nowrap;
+    }
+
+    .ticket-phone-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .ticket-phone-number {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .ticket-phone-actions { display: flex; gap: 0.35rem; }
+
+    .btn-phone {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--text);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn-phone:hover { background: var(--accent2); color: var(--btn-fg); border-color: var(--accent2); }
+
     @media (max-width: 900px) {
       .hero {
         grid-template-columns: 1fr;
@@ -611,7 +654,9 @@
       .show-date-weekday { font-size: 0.62rem; }
       .show-venue { display: none; }
       .show-venue-inline { display: block; }
-      .btn-ticket, .badge-soldout { grid-column: 1 / -1; text-align: center; width: 100%; }
+      .btn-ticket, .badge-soldout, .ticket-phone { grid-column: 1 / -1; text-align: center; width: 100%; }
+      .ticket-phone-actions { width: 100%; }
+      .btn-phone { flex: 1; text-align: center; padding: 0.5rem 0.75rem; }
     }
 
     @media (max-width: 560px) {
@@ -2389,6 +2434,34 @@ Chingona Comedy brings some of the funniest women working today to talk real sh*
     };
   }
 
+  // ── PHONE NUMBER DETECTION (TicketURL column) ────────────
+  // Returns { digits, display } if the value is a phone number, else null.
+  function parsePhone(value) {
+    const v = (value || '').trim();
+    if (!v || /^(https?:|www\.)/i.test(v)) return null;
+    if (!/^[\d\s().+\-]+$/.test(v)) return null;
+    let digits = v.replace(/\D/g, '');
+    if (digits.length === 11 && digits.startsWith('1')) digits = digits.slice(1);
+    if (digits.length !== 10) return null;
+    return {
+      digits,
+      display: `${digits.slice(0,3)}-${digits.slice(3,6)}-${digits.slice(6)}`,
+    };
+  }
+
+  const IS_TOUCH = window.matchMedia('(pointer: coarse)').matches;
+
+  // On desktop, Call/Text links copy the number instead of opening a dialer
+  function phoneAction(e, el) {
+    if (IS_TOUCH) return;
+    e.preventDefault();
+    copyToClipboard(el.dataset.number).then(() => {
+      const orig = el.textContent;
+      el.textContent = 'Copied!';
+      setTimeout(() => { el.textContent = orig; }, 2000);
+    });
+  }
+
   let current = 0, total = 0, autoTimer = null;
 
   function goTo(n) {
@@ -2420,6 +2493,24 @@ Chingona Comedy brings some of the funniest women working today to talk real sh*
     shows.forEach((show, i) => {
       const { display, day } = formatDate(show.Date);
       const isSoldOut = (show.TicketURL || '').trim().toLowerCase() === 'soldout';
+      const phone     = isSoldOut ? null : parsePhone(show.TicketURL);
+
+      let ticketHtml;
+      if (isSoldOut) {
+        ticketHtml = '<span class="badge-soldout">Sold Out</span>';
+      } else if (phone) {
+        ticketHtml = `
+          <div class="ticket-phone">
+            <span class="ticket-phone-label">Call / Text</span>
+            <span class="ticket-phone-number">${phone.display}</span>
+            <div class="ticket-phone-actions">
+              <a class="btn-phone" href="tel:+1${phone.digits}" data-number="${phone.display}" onclick="phoneAction(event,this)">Call</a>
+              <a class="btn-phone" href="sms:+1${phone.digits}" data-number="${phone.display}" onclick="phoneAction(event,this)">Text</a>
+            </div>
+          </div>`;
+      } else {
+        ticketHtml = `<a class="btn-ticket" href="${show.TicketURL}" target="_blank" rel="noopener">Get Tickets</a>`;
+      }
 
       const row = document.createElement('div');
       row.className = 'show-row';
@@ -2443,10 +2534,7 @@ Chingona Comedy brings some of the funniest women working today to talk real sh*
           <strong>${show.Venue || ''}</strong>
           ${show['City • ST'] || ''}
         </div>
-        ${isSoldOut
-          ? '<span class="badge-soldout">Sold Out</span>'
-          : `<a class="btn-ticket" href="${show.TicketURL}" target="_blank" rel="noopener">Get Tickets</a>`
-        }
+        ${ticketHtml}
       `;
       grid.appendChild(row);
     });
@@ -2502,11 +2590,15 @@ Chingona Comedy brings some of the funniest women working today to talk real sh*
       slideItems = b.images.map(url => ({ imgUrl: url, label: '', linkUrl: '' }));
     } else {
       const posterShows = shows.filter(s => s.PosterURL && s.PosterURL.trim() !== '');
-      slideItems = posterShows.map(s => ({
-        imgUrl:  s.PosterURL.trim(),
-        label:   s.CarouselLabel ? s.CarouselLabel.trim() : '',
-        linkUrl: (s.TicketURL || '').trim().toLowerCase() === 'soldout' ? '' : (s.TicketURL || '').trim(),
-      }));
+      slideItems = posterShows.map(s => {
+        const t = (s.TicketURL || '').trim();
+        const noLink = t.toLowerCase() === 'soldout' || parsePhone(t);
+        return {
+          imgUrl:  s.PosterURL.trim(),
+          label:   s.CarouselLabel ? s.CarouselLabel.trim() : '',
+          linkUrl: noLink ? '' : t,
+        };
+      });
     }
 
     if (!slideItems.length) {
