@@ -1,0 +1,3071 @@
+<!DOCTYPE html>
+<!-- Version 02.02.00 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comedy Show</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+
+    /* ── DEFAULT (Black/Yellow) ───────────────────────────── */
+    :root {
+      --bg:         #0D0D0D;
+      --bg-deep:    #1A1A1A;
+      --bg-mid:     #222222;
+      --accent:     #FFE135;
+      --accent-hi:  #ffffff;
+      --accent2:    #FFE135;
+      --accent2-hi: #ffffff;
+      --text:       #F5F5F0;
+      --text-dim:   rgba(245,245,240,0.5);
+      --marquee-bg: #FFE135;
+      --marquee-fg: #0D0D0D;
+      --tag-bg:     #FFE135;
+      --tag-fg:     #0D0D0D;
+      --btn-bg:     #FFE135;
+      --btn-fg:     #0D0D0D;
+      --btn-hi:     #ffffff;
+      --dot-active: #FFE135;
+      --stroke:     rgba(255,255,255,0.06);
+      --red:        #FF3B30;
+      --line-grad:  rgba(255,225,53,0.4);
+      --spinner-top:#FFE135;
+      --left-bar:   #FFE135;
+      /* Shared vars for home view */
+      --black:      #080808;
+      --white:      #F0EEE9;
+      --yellow:     #FFE135;
+      --muted:      rgba(240,238,233,0.4);
+      --ease:       cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    /* ── TEACHERS GONE BAD ───────────────────────────────── */
+    body.theme-teach {
+      --bg:         #2D5A3D;
+      --bg-deep:    #1E3D2A;
+      --bg-mid:     #3A6B4A;
+      --accent:     #C0392B;
+      --accent-hi:  #E04030;
+      --accent2:    #C0392B;
+      --accent2-hi: #E04030;
+      --text:       #F2EFE4;
+      --text-dim:   rgba(242,239,228,0.55);
+      --marquee-bg: #C0392B;
+      --marquee-fg: #F2EFE4;
+      --tag-bg:     #C0392B;
+      --tag-fg:     #F2EFE4;
+      --btn-bg:     #C0392B;
+      --btn-fg:     #F2EFE4;
+      --btn-hi:     #E04030;
+      --dot-active: #C0392B;
+      --stroke:     rgba(242,239,228,0.1);
+      --line-grad:  rgba(192,57,43,0.5);
+      --spinner-top:#C0392B;
+      --left-bar:   #C0392B;
+    }
+
+    /* ── LOTERÍA COMEDY ──────────────────────────────────── */
+    body.theme-loteria {
+      --bg:         #1A6B7A;
+      --bg-deep:    #124F5C;
+      --bg-mid:     #1E7A8A;
+      --accent:     #E8700A;
+      --accent-hi:  #F07D15;
+      --accent2:    #D4287A;
+      --accent2-hi: #E03088;
+      --text:       #FDF6E3;
+      --text-dim:   rgba(253,246,227,0.55);
+      --marquee-bg: #D4287A;
+      --marquee-fg: #FDF6E3;
+      --tag-bg:     #D4287A;
+      --tag-fg:     #FDF6E3;
+      --btn-bg:     #D4287A;
+      --btn-fg:     #FDF6E3;
+      --btn-hi:     #E03088;
+      --dot-active: #E8700A;
+      --stroke:     rgba(253,246,227,0.1);
+      --line-grad:  rgba(232,112,10,0.5);
+      --spinner-top:#E8700A;
+      --left-bar:   #E8700A;
+    }
+
+    /* ── CHINGONA COMEDY ─────────────────────────────────── */
+    body.theme-chingona {
+      --bg:         #1A0A2E;
+      --bg-deep:    #110720;
+      --bg-mid:     #221040;
+      --accent:     #C9A84C;
+      --accent-hi:  #D9BB6A;
+      --accent2:    #2A9090;
+      --accent2-hi: #2ABAAA;
+      --text:       #F0E8FF;
+      --text-dim:   rgba(240,232,255,0.6);
+      --marquee-bg: #C0287A;
+      --marquee-fg: #F0E8FF;
+      --tag-bg:     #2A9090;
+      --tag-fg:     #F0E8FF;
+      --btn-bg:     #2A9090;
+      --btn-fg:     #F0E8FF;
+      --btn-hi:     #2ABAAA;
+      --dot-active: #C9A84C;
+      --stroke:     rgba(240,232,255,0.08);
+      --line-grad:  rgba(201,168,76,0.4);
+      --spinner-top:#2A9090;
+      --left-bar:   #C9A84C;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      overflow-x: hidden;
+      padding-bottom: 0;
+      margin-bottom: 0;
+      transition: background 0.4s ease;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar { display: none; }
+
+    .hero {
+      width: 100%;
+      min-height: 400px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(255,225,53,0.08) 0%, transparent 70%);
+      top: 50%; left: 30%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: var(--left-bar);
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 3rem;
+      position: relative;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tag-fg);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.8rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      width: fit-content;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 8vw, 8rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero-title span { color: var(--accent); }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-dim);
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      padding: 0.9rem 2rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      width: fit-content;
+      transition: transform 0.2s, background 0.2s;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); background: var(--btn-hi); }
+    .btn-primary:hover svg { transform: translateX(4px); }
+    .btn-primary svg { transition: transform 0.2s; }
+
+    .hero-right { position: relative; overflow: hidden; aspect-ratio: 1 / 1; }
+
+    .carousel { width: 100%; height: 100%; position: relative; overflow: hidden; }
+
+    .carousel-slides {
+      display: flex;
+      width: 100%; height: 100%;
+      transition: transform 0.7s cubic-bezier(0.77,0,0.175,1);
+    }
+
+    .carousel-slide { min-width: 100%; height: 100%; position: relative; overflow: hidden; }
+
+    .carousel-slide-inner {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: var(--bg-deep);
+    }
+
+    a.slide-link {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+    }
+
+    .slide-img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      position: absolute;
+      top: 0; left: 0;
+      transform: scale(1);
+      transition: transform 6s ease;
+    }
+
+    .carousel-slide.active .slide-img { transform: scale(1.06); }
+
+    .carousel-slide-inner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .slide-label {
+      position: absolute;
+      bottom: 2rem; left: 2rem;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(8px);
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+      border-left: 3px solid var(--accent);
+      z-index: 2;
+      pointer-events: none;
+      color: var(--text);
+    }
+
+    .slide-cta {
+      position: absolute;
+      top: 2rem; left: 2rem;
+      background: var(--accent2);
+      color: var(--btn-fg);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border-radius: 2px;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+    }
+
+    .carousel-slide:hover .slide-cta { opacity: 1; transform: translateY(0); }
+
+    .carousel-dots {
+      position: absolute;
+      top: 2rem; right: 2rem;
+      display: flex; gap: 0.4rem;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.3);
+      transition: width 0.3s, background 0.3s;
+      cursor: pointer;
+    }
+
+    .dot.active { width: 20px; background: var(--dot-active); }
+
+    .carousel-nav {
+      position: absolute;
+      bottom: 2rem; right: 2rem;
+      display: flex; gap: 0.5rem;
+      z-index: 10;
+    }
+
+    .carousel-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+      backdrop-filter: blur(8px);
+    }
+
+    .carousel-btn:hover { background: var(--accent2); color: var(--btn-fg); border-color: var(--accent2); }
+
+    .marquee-bar {
+      width: 100%;
+      background: var(--marquee-bg);
+      color: var(--marquee-fg);
+      overflow: hidden;
+      padding: 0.75rem 0;
+      display: flex;
+    }
+
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      width: max-content;
+      animation: marquee 18s linear infinite;
+    }
+
+    .marquee-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      color: var(--marquee-fg);
+    }
+
+    .marquee-separator {
+      height: 1.2rem;
+      width: auto;
+      margin: 0 0.75rem;
+      opacity: 0.7;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .schedule {
+      padding: 4rem 3rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 0.05em;
+      line-height: 1.05;
+      white-space: normal;
+      color: var(--text);
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--line-grad), transparent);
+    }
+
+    .status {
+      text-align: center;
+      padding: 2rem;
+      opacity: 0.4;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      color: var(--text);
+    }
+
+    .status .spinner {
+      width: 28px; height: 28px;
+      border: 2px solid rgba(255,255,255,0.1);
+      border-top-color: var(--spinner-top);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    .shows-grid {
+      display: block;
+      background: var(--stroke);
+      border: 1px solid var(--stroke);
+      border-radius: 8px;
+      overflow: visible;
+    }
+
+    .show-row {
+      display: grid;
+      grid-template-columns: 110px 1fr auto auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      background: var(--bg-deep);
+      transition: background 0.2s;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    .show-row::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--left-bar);
+      transform: scaleY(0);
+      transition: transform 0.2s;
+      transform-origin: bottom;
+    }
+
+    .show-row:hover { background: var(--bg-mid); }
+    .show-row:hover::before { transform: scaleY(1); }
+
+    .show-date {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 64px;
+      flex-shrink: 0;
+    }
+
+    .show-date-month {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      width: 100%;
+      text-align: center;
+      line-height: 1.3;
+      padding-bottom: 0.15rem;
+      border-bottom: 1px solid var(--stroke);
+    }
+
+    .show-date-day {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.6rem;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      width: 100%;
+      text-align: center;
+      padding-top: 0.1rem;
+    }
+
+    .show-date-weekday {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      width: 100%;
+      text-align: center;
+      margin-top: 0.15rem;
+    }
+
+    .show-info h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; color: var(--text); }
+    .show-info p  { font-size: 0.8rem; color: var(--text-dim); }
+
+    .show-venue {
+      text-align: right;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .show-venue strong {
+      display: block;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 0.15rem;
+      color: var(--text);
+    }
+
+    .show-venue-inline {
+      display: none;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      line-height: 1.4;
+      margin-top: 0.2rem;
+    }
+
+    .show-venue-inline strong {
+      display: block;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 0.1rem;
+      color: var(--text);
+    }
+
+    .btn-ticket {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.1rem;
+      border-radius: 3px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn-ticket:hover { background: var(--accent2); color: var(--btn-fg); border-color: var(--accent2); }
+
+    .badge-soldout {
+      display: inline-block;
+      background: rgba(255,59,48,0.15);
+      border: 1px solid rgba(255,59,48,0.3);
+      color: #FF3B30;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.8rem;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    /* ── PHONE TICKETS (CALL / TEXT) ─────────────────────── */
+    .ticket-phone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      white-space: nowrap;
+    }
+
+    .ticket-phone-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .ticket-phone-number {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .ticket-phone-actions { display: flex; gap: 0.35rem; }
+
+    .btn-phone {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--text);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn-phone:hover { background: var(--accent2); color: var(--btn-fg); border-color: var(--accent2); }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        height: auto;
+        min-height: unset;
+      }
+      .hero-left { padding: 3rem 2.5rem 2rem; }
+      .hero::before { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .schedule { padding: 3rem 1.5rem 1.5rem; }
+      .show-row {
+        grid-template-columns: 80px 1fr;
+        grid-template-rows: auto auto;
+        gap: 0.5rem 1rem;
+        padding: 1.25rem 1.5rem;
+        align-items: start;
+      }
+      .show-date {
+        width: 100%;
+        padding-top: 0.2rem;
+      }
+      .show-date-day { font-size: 3rem; }
+      .show-date-month { font-size: 0.7rem; letter-spacing: 0.18em; }
+      .show-date-weekday { font-size: 0.62rem; }
+      .show-venue { display: none; }
+      .show-venue-inline { display: block; }
+      .btn-ticket, .badge-soldout, .ticket-phone { grid-column: 1 / -1; text-align: center; width: 100%; }
+      .ticket-phone-actions { width: 100%; }
+      .btn-phone { flex: 1; text-align: center; padding: 0.5rem 0.75rem; }
+    }
+
+    @media (max-width: 560px) {
+      .hero-right { aspect-ratio: 1 / 1; width: 100%; }
+      .hero-left { padding: 2rem 1.5rem 1.5rem; }
+      .hero-title { font-size: clamp(3rem, 14vw, 5rem); }
+      .hero-desc { font-size: 0.9rem; margin-bottom: 1.5rem; }
+      .btn-primary { font-size: 0.85rem; padding: 0.8rem 1.5rem; }
+      .slide-label { font-size: 0.7rem; bottom: 1rem; left: 1rem; }
+      .carousel-nav { bottom: 1rem; right: 1rem; }
+      .carousel-dots { top: 1rem; right: 1rem; }
+      .carousel-btn { width: 32px; height: 32px; }
+    }
+
+    @media (max-width: 480px) {
+      .schedule { padding: 2rem 1rem 1rem; }
+      .show-row { padding: 1rem; gap: 0.5rem 0.75rem; }
+      .show-date-day { font-size: 2.4rem; } .show-date-month { font-size: 0.65rem; }
+      .show-info h3 { font-size: 0.9rem; }
+    }
+
+    /* ── SHARE BUTTON ────────────────────────────────────── */
+    .btn-share {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px; height: 42px;
+      background: var(--accent2);
+      border: 1px solid var(--accent2);
+      border-radius: 4px;
+      cursor: pointer;
+      color: var(--btn-fg);
+      transition: background 0.2s, border-color 0.2s, transform 0.2s, color 0.2s;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.6s 0.35s ease both;
+    }
+
+    .btn-share:hover {
+      background: var(--accent2-hi);
+      border-color: var(--accent2-hi);
+      color: var(--btn-fg);
+      transform: translateY(-2px);
+    }
+
+    .btn-share::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -75%;
+      width: 50%; height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent 0%,
+        rgba(255,255,255,0.4) 50%,
+        transparent 100%
+      );
+      opacity: 0;
+      animation: share-shimmer 4s ease-in-out infinite;
+      border-radius: 4px;
+    }
+
+    @keyframes share-shimmer {
+      0%   { left: -75%; opacity: 1; }
+      20%  { left: 125%; opacity: 1; }
+      21%  { opacity: 0; }
+      100% { left: 125%; opacity: 0; }
+    }
+
+    .btn-share-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+
+    .share-tooltip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: var(--text);
+      color: var(--bg);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 200;
+    }
+
+    .share-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%; left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: var(--text);
+    }
+
+    .btn-share-wrap.copied .share-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── SITE HEADER ─────────────────────────────────────── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 2.5rem;
+      gap: 2rem;
+    }
+
+    .site-header-logo img {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+
+    .site-header-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .site-header-nav a {
+      text-decoration: none;
+      color: rgba(245,245,240,0.6);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.75rem;
+      border-radius: 4px;
+      transition: color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+
+    .site-header-nav a:hover {
+      color: #F5F5F0;
+      background: rgba(255,255,255,0.07);
+    }
+
+    .header-nav-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      color: rgba(245,245,240,0.6);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.75rem;
+      border-radius: 4px;
+      transition: color 0.2s, background 0.2s;
+      white-space: nowrap;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .header-nav-btn:hover {
+      color: #F5F5F0;
+      background: rgba(255,255,255,0.07);
+    }
+
+    .header-nav-btn.active {
+      color: var(--accent);
+    }
+
+    /* Drawer buttons */
+    .site-header-drawer .header-nav-btn {
+      text-align: left;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      border-radius: 0;
+      width: 100%;
+      color: rgba(245,245,240,0.7);
+    }
+
+    .site-header-drawer .header-nav-btn:hover,
+    .site-header-drawer .header-nav-btn.active { color: var(--accent); background: none; }
+
+    .site-header-nav a.active {
+      color: var(--accent);
+    }
+
+    /* Hamburger */
+    .header-burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 32px; height: 32px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .header-burger span {
+      display: block;
+      width: 100%; height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.3s var(--ease), opacity 0.3s;
+    }
+
+    .header-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .header-burger.open span:nth-child(2) { opacity: 0; }
+    .header-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .site-header-drawer {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0; right: 0;
+      background: rgba(13,13,13,0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      flex-direction: column;
+      padding: 1rem 1.5rem 1.5rem;
+      gap: 0.25rem;
+    }
+
+    .site-header-drawer.open { display: flex; }
+
+    .site-header-drawer a {
+      text-decoration: none;
+      color: rgba(245,245,240,0.7);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: color 0.2s;
+    }
+
+    .site-header-drawer a:last-child { border-bottom: none; }
+    .site-header-drawer a:hover { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      .site-header { padding: 0.75rem 1.25rem; position: relative; }
+      .site-header-nav { display: none; }
+      .header-burger { display: flex; }
+    }
+
+    /* ── LAYOUT SWITCHING ────────────────────────────────── */
+    body.layout-home { overflow: hidden; height: 100vh; height: 100dvh; cursor: none; }
+    body.layout-home .site-header { display: none; }
+
+    /* ── HOMEPAGE LAYOUT ─────────────────────────────────── */
+    #layout-home .stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .home-shell {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      height: 100dvh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 3rem 3.5rem;
+      gap: 2rem;
+    }
+
+    .home-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeUp 0.6s var(--ease) both;
+    }
+
+    .home-nav {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: center;
+      padding: 2rem 0;
+    }
+
+    .home-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: none;
+      border: none;
+      color: var(--white, #F0EEE9);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.6rem, 5vw, 4.8rem);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      padding: 0.25rem 0 0.25rem 1.2rem;
+      position: relative;
+      transition: opacity 0.3s, padding-left 0.35s var(--ease);
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+    }
+
+    .home-nav:has(.home-nav-link:hover) .home-nav-link:not(:hover) { opacity: 0.15; }
+
+    .home-nav-link::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 10%; bottom: 10%;
+      width: 2px;
+      background: #FFE135;
+      border-radius: 2px;
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .home-nav-link:hover::before { transform: scaleY(1); }
+    .home-nav-link:hover { padding-left: 1.8rem; }
+    .home-nav-link.get-tix { font-size: clamp(3.5rem, 6.5vw, 6.5rem); }
+
+    .home-nav-link .nav-meta {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(240,238,233,0.38);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 0.25s, transform 0.25s var(--ease);
+    }
+
+    .home-nav-link:hover .nav-meta { opacity: 1; transform: translateX(0); }
+
+    .home-footer {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(240,238,233,0.08);
+      color: #F0EEE9;
+      background: rgba(255,255,255,0.04);
+      transition: background 0.2s, border-color 0.2s, transform 0.2s, color 0.2s;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .home-btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
+    .home-btn.shimmer { position: relative; overflow: hidden; }
+    .home-btn.shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -75%;
+      width: 50%; height: 100%;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.35) 50%, transparent 100%);
+      animation: shimmer 2.4s ease-in-out infinite;
+    }
+
+    .home-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      animation: fadeUp 0.6s 0.15s var(--ease) both;
+    }
+
+    .home-feature { text-align: right; max-width: 520px; }
+    .home-right-footer { display: flex; gap: 8px; }
+
+    @media (max-width: 768px) {
+      body.layout-home { overflow: auto; cursor: auto; }
+      .home-shell {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 100vh;
+        padding: 2rem 1.5rem 2rem 2rem;
+        gap: 3rem;
+      }
+      .home-right { align-items: flex-start; }
+      .home-feature { text-align: left; }
+      .home-nav-link { font-size: clamp(2.2rem, 10vw, 3rem); }
+      .home-nav-link.get-tix { font-size: clamp(2.8rem, 12vw, 3.8rem); }
+    }
+
+    /* ══ HOMEPAGE VIEW ══════════════════════════════════════ */
+    #view-home { display: none; position: relative; }
+    #view-home.active { display: block; }
+
+    #view-home .cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--white);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.25s var(--ease), height 0.25s var(--ease);
+      mix-blend-mode: difference;
+    }
+    #view-home .cursor.big { width: 44px; height: 44px; }
+
+    .stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+    .stage-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.6s var(--ease);
+    }
+    .stage-bg.active { opacity: 1; }
+    .stage-bg-default  { background: var(--black); opacity: 1; }
+    .stage-bg-getTix   { background: #0a1828; }
+    .stage-bg-irma     { background: #1a1208; }
+    .stage-bg-teachers { background: #0f0a1e; }
+    .stage-bg-loteria  { background: #0a1a0a; }
+    .stage-bg-chingona { background: #1e0808; }
+    .stage-bg-store    { background: #0a0a1a; }
+    .stage-video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      opacity: 0.65;
+    }
+    .stage-video-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(15,10,30,0.85) 0%, rgba(15,10,30,0.4) 50%, rgba(15,10,30,0.2) 100%);
+      pointer-events: none;
+    }
+    .stage-bg-label {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: flex-end;
+      padding-right: 6vw;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 14vw, 14rem);
+      letter-spacing: -0.02em; line-height: 1;
+      opacity: 0.055; user-select: none; pointer-events: none; text-align: right;
+    }
+    .stage-glow {
+      position: absolute; inset: 0;
+      pointer-events: none; opacity: 0;
+      transition: opacity 0.6s var(--ease);
+    }
+    .stage-glow.active { opacity: 1; }
+    .stage-glow-getTix   { background: radial-gradient(ellipse 70% 70% at 80% 50%, rgba(255,225,53,0.06), transparent); }
+    .stage-glow-irma     { background: radial-gradient(ellipse 70% 70% at 80% 50%, rgba(255,200,80,0.06), transparent); }
+    .stage-glow-teachers { background: radial-gradient(ellipse 70% 70% at 80% 50%, rgba(140,100,255,0.07), transparent); }
+    .stage-glow-loteria  { background: radial-gradient(ellipse 70% 70% at 80% 50%, rgba(80,200,80,0.06), transparent); }
+    .stage-glow-chingona { background: radial-gradient(ellipse 70% 70% at 80% 50%, rgba(255,59,48,0.07), transparent); }
+    .stage-glow-store    { background: radial-gradient(ellipse 70% 70% at 80% 50%, rgba(80,120,255,0.06), transparent); }
+    .stage::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+      opacity: 0.45; pointer-events: none; z-index: 2;
+    }
+    .stage-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.7));
+      pointer-events: none; z-index: 1;
+    }
+    .shell {
+      position: relative; z-index: 1;
+      height: 100vh; height: 100dvh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding: 3rem 3.5rem; gap: 2rem;
+    }
+    .shell .left {
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      animation: fadeUp 0.6s var(--ease) both;
+    }
+    .brand-logo { width: 100%; max-width: 340px; }
+    .brand-logo img { width: 100%; height: auto; display: block; }
+    .nav {
+      display: flex; flex-direction: column; gap: 0;
+      flex: 1; justify-content: center; padding: 2rem 0;
+    }
+    .nav-link {
+      display: flex; align-items: center; justify-content: space-between;
+      text-decoration: none; color: var(--white);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.6rem, 5vw, 4.8rem);
+      letter-spacing: 0.02em; line-height: 1;
+      padding: 0.25rem 0 0.25rem 1.2rem;
+      position: relative;
+      transition: opacity 0.3s, padding-left 0.35s var(--ease);
+    }
+    .nav:has(.nav-link:hover) .nav-link:not(:hover) { opacity: 0.15; }
+    .nav-link::before {
+      content: ''; position: absolute;
+      left: 0; top: 10%; bottom: 10%;
+      width: 2px; background: var(--yellow); border-radius: 2px;
+      transform: scaleY(0); transform-origin: bottom;
+      transition: transform 0.35s var(--ease);
+    }
+    .nav-link:hover::before { transform: scaleY(1); }
+    .nav-link:hover { padding-left: 1.8rem; }
+    .nav-link.get-tix { font-size: clamp(3.5rem, 6.5vw, 6.5rem); }
+    .nav-meta {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.68rem; font-weight: 300;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); white-space: nowrap;
+      opacity: 0; transform: translateX(-8px);
+      transition: opacity 0.25s, transform 0.25s var(--ease);
+    }
+    .nav-link:hover .nav-meta { opacity: 1; transform: translateX(0); }
+    .left-footer { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hp-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      text-decoration: none;
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.5rem 1.1rem; border-radius: 999px;
+      border: 1px solid var(--stroke); color: var(--white);
+      background: rgba(255,255,255,0.04);
+      transition: background 0.2s, border-color 0.2s, transform 0.2s, color 0.2s;
+    }
+    .hp-btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
+    .hp-btn.primary { background: var(--yellow); border-color: var(--yellow); color: var(--black); font-weight: 700; }
+    .hp-btn.primary:hover { background: #fff; border-color: #fff; }
+    .hp-btn.shimmer { position: relative; overflow: hidden; }
+    .hp-btn.shimmer::after {
+      content: ''; position: absolute;
+      top: 0; left: -75%; width: 50%; height: 100%;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.35) 50%, transparent 100%);
+      animation: shimmer 2.4s ease-in-out infinite;
+    }
+    @keyframes shimmer { 0% { left: -75%; } 60% { left: 125%; } 100% { left: 125%; } }
+    .shell .right {
+      display: flex; flex-direction: column;
+      justify-content: space-between; align-items: flex-end;
+      animation: fadeUp 0.6s 0.15s var(--ease) both;
+    }
+    .feature { text-align: right; max-width: 520px; }
+    .feature-kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(0,0,0,0.25); border: 1px solid var(--stroke);
+      backdrop-filter: blur(8px); border-radius: 999px;
+      padding: 6px 14px; font-size: 0.68rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 1.5rem;
+    }
+    .kicker-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 0 0 0 4px rgba(255,225,53,0.18);
+    }
+    .feature-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      letter-spacing: 0.03em; line-height: 0.92; margin-bottom: 1rem;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.5); transition: opacity 0.25s;
+    }
+    .feature-desc {
+      font-size: 0.95rem; line-height: 1.75;
+      color: rgba(240,238,233,0.58); font-weight: 300;
+      text-shadow: 0 6px 20px rgba(0,0,0,0.5); transition: opacity 0.25s;
+    }
+    .right-footer { display: flex; gap: 8px; }
+
+    /* ── HOMEPAGE MOBILE: NAV DIVIDERS ───────────────────── */
+    @media (max-width: 768px) {
+      #view-home .cursor { display: none; }
+      .shell { grid-template-columns: 1fr; height: auto; min-height: 100vh; padding: 2rem 1.5rem 2rem 2rem; gap: 3rem; }
+      .shell .right { align-items: flex-start; }
+      .feature { text-align: left; }
+      .feature-kicker { margin-bottom: 1rem; }
+
+      .nav {
+        padding: 1rem 0;
+      }
+
+      .nav-link {
+        font-size: clamp(2.2rem, 10vw, 3rem);
+        border-bottom: 2px solid rgba(255,255,255,0.18);
+        padding: 0.75rem 0 0.75rem 1.2rem;
+      }
+
+      .nav-link:last-child {
+        border-bottom: 1px solid rgba(240,238,233,0.14);
+      }
+
+      .nav-link > span:first-child {
+        display: block;
+        max-width: 100%;
+        line-height: 0.95;
+      }
+
+      .nav-link .nav-meta {
+        width: 100%;
+        opacity: 0.7;
+        transform: none;
+        font-size: 0.62rem;
+        padding-left: 0.05rem;
+      }
+
+      .nav-link:hover {
+        padding-left: 1.5rem;
+      }
+
+      .nav-link.get-tix { font-size: clamp(2.8rem, 12vw, 3.8rem); }
+    }
+
+    /* ══ SCHEDULE VIEW ═══════════════════════════════════════ */
+    #view-schedule { display: none; }
+    #view-schedule.active { display: block; }
+
+    /* ── EPK (shown only on brands with epk: true) ───────── */
+    .epk {
+      padding: 3rem 3rem 5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .epk .section-header { margin-bottom: 2.5rem; }
+
+    .epk-block + .epk-block { margin-top: 3.5rem; }
+
+    .epk-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: 2rem;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .epk-intro {
+      max-width: 600px;
+      color: var(--text-dim);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .epk-press-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .epk-card {
+      background: var(--bg-deep);
+      border: 1px solid var(--stroke);
+      border-radius: 12px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      transition: transform 0.2s var(--ease), background 0.2s ease;
+    }
+
+    .epk-card:hover { transform: translateY(-3px); background: var(--bg-mid); }
+
+    .epk-source {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .epk-card h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: 1.8rem;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .epk-card p { color: var(--text-dim); line-height: 1.6; font-size: 0.95rem; }
+
+    .epk-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .epk-link {
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .epk-link:hover { color: var(--accent); }
+
+    .epk-email {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .epk-email:hover { color: var(--accent-hi); }
+
+    .epk-video { border-radius: 12px; overflow: hidden; background: var(--bg-deep); }
+
+    /* Widescreen + vertical video, side by side at equal height */
+    .epk-video-row { display: flex; gap: 1rem; align-items: flex-start; }
+    .epk-video { flex: 1.7778 1 0; min-width: 0; aspect-ratio: 16 / 9; }
+    .epk-video.vertical { flex-grow: 0.5625; aspect-ratio: 9 / 16; }
+    .epk-video iframe, .epk-video video { width: 100%; height: 100%; border: 0; display: block; }
+
+    /* Notable Shows & Credits grid (filled from the IrmasCredits tab) */
+    .epk-credits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--epk-rule);
+      border-radius: 12px;
+      overflow: hidden;
+      --epk-rule: rgba(255,255,255,0.12);
+    }
+
+    .epk-credit {
+      padding: 1.75rem 2rem;
+      border-right: 1px solid var(--epk-rule);
+      border-bottom: 1px solid var(--epk-rule);
+      margin: 0 -1px -1px 0;
+      min-width: 0;
+    }
+
+    .epk-credit-venue {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .epk-credit-detail { font-size: 0.75rem; letter-spacing: 0.04em; color: var(--text-dim); }
+
+    @media (max-width: 768px) {
+      .epk { padding: 2rem 1.5rem 3.5rem; }
+      .epk-press-grid { grid-template-columns: 1fr; }
+      .epk-credits-grid { grid-template-columns: repeat(2, 1fr); }
+      .epk-video-row { flex-direction: column; align-items: center; }
+      .epk-video { flex: none; width: 100%; }
+      .epk-video.vertical { max-width: 320px; }
+    }
+
+    @media (max-width: 480px) {
+      .epk { padding: 1.5rem 1rem 3rem; }
+      .epk-card h4 { font-size: 1.5rem; }
+      .epk-credits-grid { grid-template-columns: 1fr; }
+      .epk-credit { padding: 1.25rem 1.5rem; }
+    }
+
+    /* ══ TIP JAR VIEW ════════════════════════════════════════ */
+    #view-tipjar { display: none; }
+    #view-tipjar.active { display: block; }
+
+    .tipjar-section {
+      padding: 3rem 2.5rem 6rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Eyebrow */
+    .tipjar-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #F0EEE9;
+      margin-bottom: 1.1rem;
+      opacity: 0.55;
+    }
+
+    .tipjar-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #FFE135;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .tipjar-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 10vw, 8rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: #F0EEE9;
+      margin-bottom: 1.1rem;
+    }
+
+    .tipjar-title span { color: #FFE135; }
+
+    .tipjar-desc {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: rgba(240,238,233,0.55);
+      max-width: 520px;
+      margin-bottom: 3rem;
+    }
+
+    .tipjar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    /* Per-brand card tokens */
+    .tip-card[data-brand="cashapp"] {
+      --card-color: #00D632;
+      --card-tint: rgba(0,214,50,0.07);
+      --card-border: rgba(0,214,50,0.18);
+      --card-hover-border: rgba(0,214,50,0.35);
+    }
+    .tip-card[data-brand="venmo"] {
+      --card-color: #008CFF;
+      --card-tint: rgba(0,140,255,0.07);
+      --card-border: rgba(0,140,255,0.18);
+      --card-hover-border: rgba(0,140,255,0.35);
+    }
+    .tip-card[data-brand="paypal"] {
+      --card-color: #009cde;
+      --card-tint: rgba(0,156,222,0.07);
+      --card-border: rgba(0,156,222,0.18);
+      --card-hover-border: rgba(0,156,222,0.35);
+    }
+    .tip-card[data-brand="zelle"] {
+      --card-color: #6D1ED4;
+      --card-tint: rgba(109,30,212,0.08);
+      --card-border: rgba(109,30,212,0.22);
+      --card-hover-border: rgba(109,30,212,0.4);
+    }
+
+    .tip-card {
+      background: var(--card-tint);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.75rem 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s cubic-bezier(0.76,0,0.24,1),
+                  transform 0.25s cubic-bezier(0.76,0,0.24,1),
+                  box-shadow 0.25s cubic-bezier(0.76,0,0.24,1);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    /* Colored top stripe */
+    .tip-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; right: 0;
+      height: 3px;
+      background: var(--card-color);
+      border-radius: 16px 16px 0 0;
+    }
+
+    .tip-card:hover {
+      border-color: var(--card-hover-border);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    }
+
+    /* Identity row: name left, icon right */
+    .tip-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .tip-card-identity { display: flex; flex-direction: column; gap: 0.3rem; }
+
+    .tip-card-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.03em;
+      color: #F0EEE9;
+      line-height: 1;
+    }
+
+    .tip-card-handle-strong {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #F0EEE9;
+      line-height: 1.3;
+    }
+
+    .tip-card-handle-sub {
+      font-size: 0.8rem;
+      color: rgba(240,238,233,0.4);
+      line-height: 1.4;
+    }
+
+    .tip-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: contain;
+      background: rgba(255,255,255,0.06);
+      flex-shrink: 0;
+      padding: 4px;
+    }
+
+    /* QR code */
+    .tip-qr {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.96);
+      padding: 10px;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* CTA button — ghost style with per-brand hover */
+    .tip-card-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      background: transparent;
+      color: #F0EEE9;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(240,238,233,0.15);
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .tip-card-link:hover {
+      background: var(--card-color);
+      border-color: var(--card-color);
+      color: #080808;
+    }
+
+    .tip-card-copy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      background: transparent;
+      color: rgba(240,238,233,0.5);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(240,238,233,0.08);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .tip-card-copy:hover { background: rgba(255,255,255,0.06); color: #F0EEE9; border-color: rgba(240,238,233,0.2); }
+    .tip-card-copy.copied { color: var(--card-color); border-color: var(--card-color); }
+
+    /* ── MOBILE ACCORDION ── */
+    .tip-accordion-strip { display: none; }
+    .tip-accordion-panel { display: none; }
+
+    @media (max-width: 620px) {
+      .tipjar-section { padding: 2.5rem 1.25rem 4rem; }
+      .tipjar-grid { display: none; }
+
+      /* Icon strip */
+      .tip-accordion-strip {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 0;
+      }
+
+      .tip-acc-btn {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.45rem;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(240,238,233,0.08);
+        border-radius: 14px;
+        padding: 0.85rem 0.5rem 0.7rem;
+        cursor: pointer;
+        transition: background 0.2s, border-color 0.2s, transform 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .tip-acc-btn::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 3px;
+        background: var(--acc-color);
+        border-radius: 14px 14px 0 0;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+
+      .tip-acc-btn.active {
+        background: var(--acc-tint);
+        border-color: var(--acc-border);
+      }
+
+      .tip-acc-btn.active::after { opacity: 1; }
+
+      .tip-acc-btn img {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        object-fit: contain;
+        background: rgba(255,255,255,0.06);
+        padding: 3px;
+      }
+
+      .tip-acc-label {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.58rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(240,238,233,0.45);
+        transition: color 0.2s;
+      }
+
+      .tip-acc-btn.active .tip-acc-label { color: #F0EEE9; }
+
+      /* Expanding panel */
+      .tip-accordion-panel {
+        display: block;
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.4s cubic-bezier(0.76,0,0.24,1),
+                    opacity 0.3s ease,
+                    margin-top 0.3s ease;
+        opacity: 0;
+        margin-top: 0;
+      }
+
+      .tip-accordion-panel.open {
+        max-height: 700px;
+        opacity: 1;
+        margin-top: 0.75rem;
+      }
+
+      .tip-panel-inner {
+        background: var(--panel-tint, rgba(255,255,255,0.04));
+        border: 1px solid var(--panel-border, rgba(240,238,233,0.08));
+        border-radius: 16px;
+        padding: 1.5rem 1.25rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .tip-panel-inner::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 3px;
+        background: var(--panel-color, #FFE135);
+        border-radius: 16px 16px 0 0;
+      }
+
+      .tip-panel-identity {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .tip-panel-name {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 1.8rem;
+        letter-spacing: 0.03em;
+        color: #F0EEE9;
+        line-height: 1;
+      }
+
+      .tip-panel-handle-strong {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #F0EEE9;
+        margin-top: 0.2rem;
+      }
+
+      .tip-panel-handle-sub {
+        font-size: 0.75rem;
+        color: rgba(240,238,233,0.4);
+        margin-top: 0.1rem;
+      }
+
+      .tip-panel-icon {
+        width: 52px; height: 52px;
+        border-radius: 12px;
+        object-fit: contain;
+        background: rgba(255,255,255,0.06);
+        padding: 4px;
+        flex-shrink: 0;
+      }
+
+      .tip-panel-qr {
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.96);
+        padding: 10px;
+        display: block;
+        object-fit: contain;
+      }
+
+      .tip-panel-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 100%;
+        background: transparent;
+        color: #F0EEE9;
+        font-family: 'DM Sans', sans-serif;
+        font-weight: 700;
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        border: 1px solid rgba(240,238,233,0.15);
+        text-decoration: none;
+        transition: background 0.2s, border-color 0.2s, color 0.2s;
+      }
+
+      .tip-panel-link:hover {
+        background: var(--panel-color);
+        border-color: var(--panel-color);
+        color: #080808;
+      }
+
+      .tip-panel-copy {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        background: transparent;
+        color: rgba(240,238,233,0.5);
+        font-family: 'DM Sans', sans-serif;
+        font-weight: 600;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.55rem 1rem;
+        border-radius: 8px;
+        border: 1px solid rgba(240,238,233,0.08);
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s, border-color 0.2s;
+      }
+
+      .tip-panel-copy:hover { background: rgba(255,255,255,0.06); color: #F0EEE9; }
+      .tip-panel-copy.copied { color: var(--panel-color); border-color: var(--panel-color); }
+    }
+
+    @keyframes spin   { to { transform: rotate(360deg); } }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SITE FOOTER ─────────────────────────────────────── */
+    .site-footer {
+      width: 100%;
+      background: var(--bg-deep, #1A1A1A);
+      border-top: 1px solid var(--stroke, rgba(255,255,255,0.06));
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .site-footer-logo img {
+      height: 28px;
+      width: auto;
+      display: block;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .site-footer-logo:hover img { opacity: 1; }
+
+    .site-footer-social {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .footer-social-link:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--accent, #FFE135);
+      transform: translateY(-2px);
+    }
+
+    .footer-social-link img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .site-footer-copy {
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: var(--text-dim, rgba(245,245,240,0.35));
+      white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      .site-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 1.75rem 1.25rem;
+        gap: 1.25rem;
+      }
+      .site-footer-copy { order: 3; }
+      .site-footer-social { gap: 0.4rem; }
+      .footer-social-link { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SITE HEADER -->
+  <header class="site-header">
+    <a class="site-header-logo" href="#" onclick="event.preventDefault(); setActiveTag('home')">
+      <img src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/posters/White-Clear%202.png" alt="MindTwistComedy" />
+    </a>
+    <nav class="site-header-nav">
+      <button class="header-nav-btn" data-tag="home">Home</button>
+      <button class="header-nav-btn" data-tag="tickets">All Shows</button>
+      <button class="header-nav-btn" data-tag="irma">Irma Ruiz</button>
+      <button class="header-nav-btn" data-tag="teach">Teachers Gone Bad</button>
+      <button class="header-nav-btn" data-tag="bingo">Lotería Comedy</button>
+      <button class="header-nav-btn" data-tag="chingona">Chingona Comedy</button>
+      <button class="header-nav-btn" data-tag="tipjar">Tip Jar 🎤</button>
+      <span style="color:rgba(245,245,240,0.25); font-size:0.72rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; padding:0.4rem 0.75rem; cursor:default;">Store</span>
+    </nav>
+    <button class="header-burger" id="header-burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-header-drawer" id="header-drawer">
+      <button class="header-nav-btn" data-tag="home">Home</button>
+      <button class="header-nav-btn" data-tag="tickets">All Shows</button>
+      <button class="header-nav-btn" data-tag="irma">Irma Ruiz</button>
+      <button class="header-nav-btn" data-tag="teach">Teachers Gone Bad</button>
+      <button class="header-nav-btn" data-tag="bingo">Lotería Comedy</button>
+      <button class="header-nav-btn" data-tag="chingona">Chingona Comedy</button>
+      <button class="header-nav-btn" data-tag="tipjar">Tip Jar 🎤</button>
+      <span style="color:rgba(245,245,240,0.25); font-family:'Bebas Neue',sans-serif; font-size:1.8rem; letter-spacing:0.05em; padding:0.35rem 0; border-bottom:1px solid rgba(255,255,255,0.05); cursor:default;">Store</span>
+    </nav>
+  </header>
+
+  <!-- HOME VIEW -->
+  <div id="view-home">
+    <div class="cursor" id="hp-cursor"></div>
+    <div class="stage" aria-hidden="true">
+      <div class="stage-bg stage-bg-default active" id="bg-default"></div>
+      <div class="stage-bg stage-bg-getTix" id="bg-getTix">
+        <video class="stage-video" src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/main/GenImages/TicketTemp.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <div class="stage-video-overlay"></div>
+        <div class="stage-bg-label">Get Tickets</div>
+      </div>
+      <div class="stage-bg stage-bg-irma" id="bg-irma">
+        <video class="stage-video" style="object-position: 75% center;" src="https://github.com/cleverhoaxmedia/comedy-schedule/raw/refs/heads/main/GenImages/IrmaTemp.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <div class="stage-video-overlay"></div>
+        <div class="stage-bg-label">Irma Ruiz</div>
+      </div>
+      <div class="stage-bg stage-bg-teachers" id="bg-teachers">
+        <video class="stage-video" src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/main/GenImages/Tgbgenpromoclip2.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <div class="stage-video-overlay"></div>
+        <div class="stage-bg-label">Teachers Gone Bad</div>
+      </div>
+      <div class="stage-bg stage-bg-loteria" id="bg-loteria">
+        <video class="stage-video" src="https://github.com/cleverhoaxmedia/comedy-schedule/raw/refs/heads/main/GenImages/LotTemp3.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <div class="stage-video-overlay"></div>
+        <div class="stage-bg-label">Lotería Comedy</div>
+      </div>
+      <div class="stage-bg stage-bg-chingona" id="bg-chingona">
+        <video class="stage-video" src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/main/GenImages/Chingonatemp2.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <div class="stage-video-overlay"></div>
+        <div class="stage-bg-label">Chingona Comedy</div>
+      </div>
+      <div class="stage-bg stage-bg-store" id="bg-store"><div class="stage-bg-label">Store</div></div>
+      <div class="stage-glow stage-glow-getTix"   id="glow-getTix"></div>
+      <div class="stage-glow stage-glow-irma"     id="glow-irma"></div>
+      <div class="stage-glow stage-glow-teachers" id="glow-teachers"></div>
+      <div class="stage-glow stage-glow-loteria"  id="glow-loteria"></div>
+      <div class="stage-glow stage-glow-chingona" id="glow-chingona"></div>
+      <div class="stage-glow stage-glow-store"    id="glow-store"></div>
+      <div class="stage-vignette"></div>
+    </div>
+    <main class="shell">
+      <div class="left">
+        <div class="brand-logo">
+          <img src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/posters/White-Clear%202.png" alt="MindTwistComedy" />
+        </div>
+        <nav class="nav" id="hp-nav">
+          <a href="#" class="nav-link get-tix" data-key="getTix" data-tag="tickets" data-title="Get Tickets" data-desc="All upcoming shows across every brand — in one place.">
+            <span>Get Tickets</span><span class="nav-meta">All Shows →</span>
+          </a>
+          <a href="#" class="nav-link" data-key="irma" data-tag="irma" data-title="Irma Ruiz" data-desc="Bio, press clips, and booking info.">
+            <span>Irma Ruiz</span><span class="nav-meta">Press Kit →</span>
+          </a>
+          <a href="#" class="nav-link" data-key="teachers" data-tag="teach" data-title="Teachers Gone Bad" data-desc="Roasts, chaos, and stories from the classroom.">
+            <span>Teachers Gone Bad</span><span class="nav-meta">Shows →</span>
+          </a>
+          <a href="#" class="nav-link" data-key="loteria" data-tag="bingo" data-title="Lotería Comedy" data-desc="Fast, interactive comedy with a twist.">
+            <span>Lotería Comedy</span><span class="nav-meta">Series →</span>
+          </a>
+          <a href="#" class="nav-link" data-key="chingona" data-tag="chingona" data-title="Chingona Comedy" data-desc="Bold lineups. Big energy. No apologies.">
+            <span>Chingona Comedy</span><span class="nav-meta">Lineups →</span>
+          </a>
+          <a href="#" class="nav-link" style="opacity:0.3; pointer-events:none; cursor:default;" data-key="store" data-title="Store" data-desc="Merch and drops — coming soon.">
+            <span>Store</span><span class="nav-meta">Soon →</span>
+          </a>
+        </nav>
+        <div class="left-footer">
+          <a href="https://docs.google.com/forms/d/1bMV4cM-nOHJ6P_e8R8GoVkRurOqSng9OAURaf1ki-9g/viewform?edit_requested=true" class="hp-btn shimmer" target="_blank" rel="noopener">Free Tix! 🎟</a>
+          <button class="hp-btn primary" onclick="setActiveTag('tipjar')">Tip Jar 🎤</button>
+        </div>
+      </div>
+      <div class="right">
+        <div class="feature">
+          <div class="feature-kicker"><span class="kicker-dot"></span><span>Now Featuring</span></div>
+          <div class="feature-title" id="hp-feature-title">MindTwistComedy</div>
+          <p class="feature-desc" id="hp-feature-desc">Live stand-up. Multiple brands. One place to get tickets.</p>
+        </div>
+        <div class="right-footer">
+          <a href="#" class="hp-btn" data-tag="irma">About ↗</a>
+        </div>
+      </div>
+    </main>
+  </div><!-- /view-home -->
+
+  <div id="view-schedule">
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-tag" id="hero-tag">Live Stand-Up Comedy</div>
+        <h1 class="hero-title" id="hero-title">GET<br><span>TICKETS</span><br>HERE</h1>
+        <p class="hero-desc" id="hero-desc">Your go-to destination for live comedy in San Antonio. Browse all upcoming shows and grab your seats before they sell out.</p>
+        <div style="display:flex; gap:0.75rem; align-items:center;">
+          <a href="#schedule" class="btn-primary" id="hero-btn">
+            <span id="hero-btn-text">See Upcoming Shows</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <div class="btn-share-wrap">
+            <button class="btn-share" id="share-btn" aria-label="Copy link">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </button>
+            <span class="share-tooltip">Link Copied!</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="carousel" id="carousel">
+          <div class="carousel-slides" id="slides">
+            <div class="carousel-slide active">
+              <div class="carousel-slide-inner" style="background:#111;">
+                <div style="color:rgba(255,255,255,0.12);font-size:0.8rem;letter-spacing:0.1em;">Loading…</div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-dots" id="dots"></div>
+          <div class="carousel-nav" id="carousel-nav">
+            <button class="carousel-btn" id="prev" aria-label="Previous slide">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </button>
+            <button class="carousel-btn" id="next" aria-label="Next slide">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-bar">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <section class="schedule" id="schedule">
+      <div class="section-header">
+        <h2 class="section-title" id="schedule-title">Upcoming Shows</h2>
+        <div class="section-line"></div>
+      </div>
+      <div id="shows-container">
+        <div class="status">
+          <div class="spinner"></div>
+          Loading shows...
+        </div>
+      </div>
+    </section>
+
+    <!-- EPK (Irma page only) -->
+    <section class="epk" id="epk" hidden>
+      <div class="section-header">
+        <h2 class="section-title">EPK</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <!-- PRESS -->
+      <div class="epk-block" id="epk-press">
+        <h3 class="epk-heading">Press</h3>
+        <p class="epk-intro">Our growing archive of press mentions, articles, and features about MindTwistComedy.</p>
+        <div class="epk-press-grid">
+          <article class="epk-card">
+            <div class="epk-source">MYSA</div>
+            <h4>San Antonio comedian Irma Ruiz blends Mexican Loteria, humor on stage</h4>
+            <p>LOL Comedy Club is bringing game night to San Antonio.</p>
+            <div class="epk-card-footer">
+              <span>Sep 26, 2025</span>
+              <a class="epk-link" href="https://www.mysanantonio.com/entertainment/article/irma-ruiz-comedian-san-antonio-21063216.php" target="_blank" rel="noopener">Visit →</a>
+            </div>
+          </article>
+          <article class="epk-card">
+            <div class="epk-source">San Antonio Current</div>
+            <h4>Educators will go off book in Teachers Gone Bad</h4>
+            <p>Think of the worst teacher you had as a kid...</p>
+            <div class="epk-card-footer">
+              <span>Mar 11, 2022</span>
+              <a class="epk-link" href="https://www.sacurrent.com/arts/educators-will-go-off-book-in-teachers-gone-bad-comedy-show-at-san-antonios-lol-comedy-club-28385510/" target="_blank" rel="noopener">Open →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- DEMO VIDEO: add class "vertical" for 9:16 clips -->
+      <div class="epk-block" id="epk-video">
+        <h3 class="epk-heading">Demo Video</h3>
+        <div class="epk-video-row">
+          <div class="epk-video">
+            <iframe id="epk-youtube" src="https://www.youtube.com/embed/xZOa4rr1YZ8?start=177&amp;enablejsapi=1&amp;playsinline=1" title="Demo video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          </div>
+          <div class="epk-video vertical">
+            <video id="epk-woai" src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/main/TeachersGoneBad%20at%20WOAI.mp4#t=0.001" controls playsinline preload="metadata" aria-label="Teachers Gone Bad at WOAI"></video>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTABLE SHOWS & CREDITS: filled from the IrmasCredits tab; hidden if the tab is empty -->
+      <div class="epk-block" id="epk-credits" hidden>
+        <h3 class="epk-heading">Notable Shows &amp; Credits</h3>
+        <div class="epk-credits-grid" id="epk-credits-grid"></div>
+      </div>
+
+      <!-- PRESS CONTACT -->
+      <div class="epk-block" id="epk-contact">
+        <h3 class="epk-heading">Press Contact</h3>
+        <p class="epk-intro" style="margin-bottom:0.5rem;">For inquiries, interviews, or to share coverage:</p>
+        <a class="epk-email" href="mailto:mindtwistcomedy@gmail.com">mindtwistcomedy@gmail.com</a>
+      </div>
+    </section>
+  </div><!-- /view-schedule -->
+
+  <!-- TIP JAR VIEW -->
+  <div id="view-tipjar">
+    <section class="tipjar-section">
+      <div class="tipjar-eyebrow">Support MindTwistComedy</div>
+      <h1 class="tipjar-title">TIP <span>JAR</span></h1>
+      <p class="tipjar-desc">Enjoyed the show? Grabbing some swag at the merch stand? Every dollar helps keep this stage humming, thank you! ♥ </p>
+
+      <div class="tipjar-grid">
+
+        <!-- CASH APP -->
+        <div class="tip-card" data-brand="cashapp">
+          <div class="tip-card-top">
+            <div class="tip-card-identity">
+              <div class="tip-card-name">Cash App</div>
+              <div class="tip-card-handle-strong">$MindTwistComedy</div>
+              <div class="tip-card-handle-sub">Tap QR or open link</div>
+            </div>
+            <img class="tip-icon" src="https://static.wixstatic.com/media/a8adb7_30d8a10c586e4a7a8f4af2f9a24004af~mv2.png" alt="Cash App" />
+          </div>
+          <img class="tip-qr" src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/bc3355bb2988b99103e53f982e893c2ed82705a2/QRCodes/QRCashApp.svg" alt="Cash App QR Code" />
+          <a class="tip-card-link" href="https://cash.app/$MindTwistComedy" target="_blank" rel="noopener">
+            Open Cash App →
+          </a>
+          <button class="tip-card-copy" onclick="copyTip(this,'$MindTwistComedy')">Copy Handle</button>
+        </div>
+
+        <!-- VENMO -->
+        <div class="tip-card" data-brand="venmo">
+          <div class="tip-card-top">
+            <div class="tip-card-identity">
+              <div class="tip-card-name">Venmo</div>
+              <div class="tip-card-handle-strong">@MindTwistComedy</div>
+              <div class="tip-card-handle-sub">Tap QR or open link</div>
+            </div>
+            <img class="tip-icon" src="https://static.wixstatic.com/media/a8adb7_c7ca3645e9eb46bdb9b3d5788fd6b117~mv2.png" alt="Venmo" />
+          </div>
+          <img class="tip-qr" src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/bc3355bb2988b99103e53f982e893c2ed82705a2/QRCodes/QRVenmo.svg" alt="Venmo QR Code" />
+          <a class="tip-card-link" href="https://account.venmo.com/u/MindTwistComedy" target="_blank" rel="noopener">
+            Open Venmo →
+          </a>
+          <button class="tip-card-copy" onclick="copyTip(this,'@MindTwistComedy')">Copy Handle</button>
+        </div>
+
+        <!-- PAYPAL -->
+        <div class="tip-card" data-brand="paypal">
+          <div class="tip-card-top">
+            <div class="tip-card-identity">
+              <div class="tip-card-name">PayPal</div>
+              <div class="tip-card-handle-strong">@MindTwistComedy</div>
+              <div class="tip-card-handle-sub">Tap QR or open link</div>
+            </div>
+            <img class="tip-icon" src="https://static.wixstatic.com/media/a8adb7_5439953c15e44281a8c59b123c86aa36~mv2.png" alt="PayPal" />
+          </div>
+          <img class="tip-qr" src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/bc3355bb2988b99103e53f982e893c2ed82705a2/QRCodes/QRPaypal.svg" alt="PayPal QR Code" />
+          <a class="tip-card-link" href="https://www.paypal.com/paypalme/MindTwistComedy" target="_blank" rel="noopener">
+            Open PayPal →
+          </a>
+          <button class="tip-card-copy" onclick="copyTip(this,'@MindTwistComedy')">Copy Handle</button>
+        </div>
+
+        <!-- ZELLE -->
+        <div class="tip-card" data-brand="zelle">
+          <div class="tip-card-top">
+            <div class="tip-card-identity">
+              <div class="tip-card-name">Zelle</div>
+              <div class="tip-card-handle-strong">Irma Ruiz</div>
+              <div class="tip-card-handle-sub">210-467-2581</div>
+            </div>
+            <img class="tip-icon" src="https://static.wixstatic.com/media/a8adb7_b2e047addf97487dbb77c63efebee9ce~mv2.png" alt="Zelle" />
+          </div>
+          <img class="tip-qr" src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/bc3355bb2988b99103e53f982e893c2ed82705a2/QRCodes/QRZelle.svg" alt="Zelle QR Code" />
+          <button class="tip-card-link" style="cursor:default; pointer-events:none; opacity:0.45;">Scan QR to Send</button>
+          <button class="tip-card-copy" onclick="copyTip(this,'210-467-2581')">Copy Phone Number</button>
+        </div>
+
+      </div><!-- /tipjar-grid -->
+
+      <!-- MOBILE ACCORDION (hidden on desktop) -->
+      <div class="tip-accordion-strip" id="acc-strip">
+        <button class="tip-acc-btn" data-acc="cashapp"
+          style="--acc-color:#00D632; --acc-tint:rgba(0,214,50,0.09); --acc-border:rgba(0,214,50,0.25);">
+          <img src="https://static.wixstatic.com/media/a8adb7_30d8a10c586e4a7a8f4af2f9a24004af~mv2.png" alt="Cash App" />
+          <span class="tip-acc-label">Cash App</span>
+        </button>
+        <button class="tip-acc-btn" data-acc="venmo"
+          style="--acc-color:#008CFF; --acc-tint:rgba(0,140,255,0.09); --acc-border:rgba(0,140,255,0.25);">
+          <img src="https://static.wixstatic.com/media/a8adb7_c7ca3645e9eb46bdb9b3d5788fd6b117~mv2.png" alt="Venmo" />
+          <span class="tip-acc-label">Venmo</span>
+        </button>
+        <button class="tip-acc-btn" data-acc="paypal"
+          style="--acc-color:#009cde; --acc-tint:rgba(0,156,222,0.09); --acc-border:rgba(0,156,222,0.25);">
+          <img src="https://static.wixstatic.com/media/a8adb7_5439953c15e44281a8c59b123c86aa36~mv2.png" alt="PayPal" />
+          <span class="tip-acc-label">PayPal</span>
+        </button>
+        <button class="tip-acc-btn" data-acc="zelle"
+          style="--acc-color:#6D1ED4; --acc-tint:rgba(109,30,212,0.09); --acc-border:rgba(109,30,212,0.28);">
+          <img src="https://static.wixstatic.com/media/a8adb7_b2e047addf97487dbb77c63efebee9ce~mv2.png" alt="Zelle" />
+          <span class="tip-acc-label">Zelle</span>
+        </button>
+      </div>
+
+      <div class="tip-accordion-panel" id="acc-panel"></div>
+
+    </section>
+  </div><!-- /view-tipjar -->
+
+<script>
+  // ── CLIPBOARD HELPER (works in iframes / non-HTTPS) ──────
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => execCopy(text));
+    }
+    return execCopy(text);
+  }
+  function execCopy(text) {
+    return new Promise((resolve, reject) => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none;';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(); }
+      catch(e) { reject(e); }
+      finally { document.body.removeChild(ta); }
+    });
+  }
+
+  function copyTip(btn, text) {
+    copyToClipboard(text).then(() => {
+      const orig = btn.dataset.label || btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+  document.querySelectorAll('.tip-card-copy').forEach(btn => { btn.dataset.label = btn.textContent; });
+
+  // ── MOBILE ACCORDION ──────────────────────────────────────
+  const ACC_DATA = {
+    cashapp: {
+      name: 'Cash App', handleStrong: '$MindTwistComedy', handleSub: 'Tap QR or open link',
+      icon: 'https://static.wixstatic.com/media/a8adb7_30d8a10c586e4a7a8f4af2f9a24004af~mv2.png',
+      qr:   'https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/bc3355bb2988b99103e53f982e893c2ed82705a2/QRCodes/QRCashApp.svg',
+      link: 'https://cash.app/$MindTwistComedy', linkLabel: 'Open Cash App',
+      copyText: '$MindTwistComedy', copyLabel: 'Copy Handle',
+      color: '#00D632', tint: 'rgba(0,214,50,0.09)', border: 'rgba(0,214,50,0.25)',
+    },
+    venmo: {
+      name: 'Venmo', handleStrong: '@MindTwistComedy', handleSub: 'Tap QR or open link',
+      icon: 'https://static.wixstatic.com/media/a8adb7_c7ca3645e9eb46bdb9b3d5788fd6b117~mv2.png',
+      qr:   'https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/bc3355bb2988b99103e53f982e893c2ed82705a2/QRCodes/QRVenmo.svg',
+      link: 'https://account.venmo.com/u/MindTwistComedy', linkLabel: 'Open Venmo',
+      copyText: '@MindTwistComedy', copyLabel: 'Copy Handle',
+      color: '#008CFF', tint: 'rgba(0,140,255,0.09)', border: 'rgba(0,140,255,0.25)',
+    },
+    paypal: {
+      name: 'PayPal', handleStrong: '@MindTwistComedy', handleSub: 'Tap QR or open link',
+      icon: 'https://static.wixstatic.com/media/a8adb7_5439953c15e44281a8c59b123c86aa36~mv2.png',
+      qr:   'https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/bc3355bb2988b99103e53f982e893c2ed82705a2/QRCodes/QRPaypal.svg',
+      link: 'https://www.paypal.com/paypalme/MindTwistComedy', linkLabel: 'Open PayPal',
+      copyText: '@MindTwistComedy', copyLabel: 'Copy Handle',
+      color: '#009cde', tint: 'rgba(0,156,222,0.09)', border: 'rgba(0,156,222,0.25)',
+    },
+    zelle: {
+      name: 'Zelle', handleStrong: 'Irma Ruiz', handleSub: '210-467-2581',
+      icon: 'https://static.wixstatic.com/media/a8adb7_b2e047addf97487dbb77c63efebee9ce~mv2.png',
+      qr:   'https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/bc3355bb2988b99103e53f982e893c2ed82705a2/QRCodes/QRZelle.svg',
+      link: null,
+      copyText: '210-467-2581', copyLabel: 'Copy Phone Number',
+      color: '#6D1ED4', tint: 'rgba(109,30,212,0.09)', border: 'rgba(109,30,212,0.28)',
+    },
+  };
+
+  let activeAcc = null;
+  const panel = document.getElementById('acc-panel');
+
+  document.querySelectorAll('.tip-acc-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.acc;
+      if (activeAcc === key) {
+        // Close
+        panel.classList.remove('open');
+        btn.classList.remove('active');
+        activeAcc = null;
+        return;
+      }
+      // Deactivate previous
+      document.querySelectorAll('.tip-acc-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeAcc = key;
+
+      const d = ACC_DATA[key];
+      panel.style.setProperty('--panel-color',  d.color);
+      panel.style.setProperty('--panel-tint',   d.tint);
+      panel.style.setProperty('--panel-border',  d.border);
+
+      panel.innerHTML = `
+        <div class="tip-panel-inner">
+          <div class="tip-panel-identity">
+            <div>
+              <div class="tip-panel-name">${d.name}</div>
+              <div class="tip-panel-handle-strong">${d.handleStrong}</div>
+              <div class="tip-panel-handle-sub">${d.handleSub}</div>
+            </div>
+            <img class="tip-panel-icon" src="${d.icon}" alt="${d.name}" />
+          </div>
+          <img class="tip-panel-qr" src="${d.qr}" alt="${d.name} QR Code" />
+          ${d.link ? `<a class="tip-panel-link" href="${d.link}" target="_blank" rel="noopener">${d.linkLabel} →</a>` : ''}
+          <button class="tip-panel-copy" onclick="copyPanelBtn(this,'${d.copyText}','${d.copyLabel}')">${d.copyLabel}</button>
+        </div>`;
+
+      // Force reflow then open for transition
+      panel.classList.remove('open');
+      requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add('open')));
+    });
+  });
+
+  function copyPanelBtn(btn, text, label) {
+    copyToClipboard(text).then(() => {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = label; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+</script>
+
+<script>
+  function getContentHeight() {
+    const all = document.body.querySelectorAll('*');
+    let maxBottom = 0;
+    all.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      const bottom = rect.bottom + window.scrollY;
+      if (bottom > maxBottom) maxBottom = bottom;
+    });
+    return Math.ceil(maxBottom) + 32;
+  }
+
+  function reportHeight() {
+    const height = getContentHeight();
+    window.parent.postMessage({ height }, '*');
+    window.parent.postMessage({ type: 'height', value: height }, '*');
+    window.parent.postMessage(JSON.stringify({ height }), '*');
+  }
+
+  function reportAfterSettle(delay) { setTimeout(reportHeight, delay || 1500); }
+
+  document.addEventListener('DOMContentLoaded', () => reportHeight());
+  window.addEventListener('load', () => { reportHeight(); reportAfterSettle(500); reportAfterSettle(1500); reportAfterSettle(3000); });
+  window.addEventListener('resize', reportHeight);
+  window.addEventListener('scroll', reportHeight, { passive: true });
+  document.fonts.ready.then(() => reportAfterSettle(500));
+
+  let roTimer;
+  const ro = new ResizeObserver(() => { clearTimeout(roTimer); roTimer = setTimeout(reportHeight, 400); });
+  ro.observe(document.body);
+
+  const BRAND_CONFIG = {
+    irma: {
+      tag:      'Irma Ruiz — Live',
+      title:    'IRMA<br><span>RUIZ</span>',
+      desc:     `Irma Ruiz is a former wannabe chola, turned school teacher, turned comedian. Although she's been kicked out of every Nextdoor group she's joined and banned from 5 Facebook Mom groups, you can still find her performing in comedy clubs, casinos, and festivals across Texas and beyond.`,
+      btnText:  'See Irma\'s Shows',
+      scheduleTitle: 'Irma Ruiz — Upcoming Dates',
+      marqueeText: 'HA HA HA',
+      theme:    null,
+      shareUrl: 'https://www.mindtwistcomedy.com/irma',
+      epk:      true,
+      images: [
+        'https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Irma1.jpg',
+        'https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Irma2.png',
+        'https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Irma3.png',
+      ],
+    },
+    teach: {
+      tag:      'Sit Down and Shut Up!',
+      title:    'TEACHERS<br><span>GONE</span><br>BAD',
+      desc:     `Come see what happens when teachers finally snap! Teachers Gone Bad features a killer lineup of ex-educators talking classroom disasters, school politics, and staffroom drama. And no, this is not kid-friendly. Nearly every show sells out, and for good reason: it's the jokes teachers wish they could say on campus, with zero punches pulled and absolutely NO FEAR of HR. What are they going to do? Fire us AGAIN?`,
+      btnText:  'Find Your Seats!',
+      scheduleTitle: 'Teachers Gone Bad — Due Dates',
+      marqueeText: 'TEACHERS GONE BAD',
+      theme:    'theme-teach',
+      shareUrl: 'https://www.mindtwistcomedy.com/teachers',
+      images: [
+        'https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Teach1.jpg',
+        'https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Teach2.png',
+        'https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Teach3.jpg',
+      ],
+    },
+    bingo: {
+      tag:      'Not Your Average Bingo Night',
+      title:    'LOTERÍA<br><span>COMEDY</span>',
+      desc:     `Cards. Comedy. Chaos. The caller's got jokes, the comedians are wilder, and the crowd gets loud! Come play a round and talk some trash. Somebody's gonna win, somebody's gonna lose, everybody's gonna laugh.
+
+Is it a show? Or is it a party? Por qué no los dos? `,
+      btnText:  'Play Along',
+      scheduleTitle: 'Comedy Lotería — Upcoming Dates',
+      marqueeText: 'LOTERÍA COMEDY',
+      theme:    'theme-loteria',
+      shareUrl: 'https://www.mindtwistcomedy.com/loteria',
+      images: [
+        'https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/LotStand1.jpg',
+        'https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/LotStand2.jpg',
+        'https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Lot_Stand3.png',
+      ],
+    },
+    chingona: {
+      tag:      'For Chingona Eyes Only!',
+      title:    'CHINGONA<br><span>COMEDY</span>',
+      desc:     `She's got the hoops, the brows, and zero patience for bs. 
+
+Chingona Comedy brings some of the funniest women working today to talk real sh*t. Mom life. Bad relationships. HOA drama. The guy who wasn't worth it. The family dinner that went sideways. If you've lived it, we've got a bit about it. Whether you're a ride-or-die mom, a corporate badass, a struggling tia, or a hot mess express, this night is about you, it's the 🔥🔥🔥est night of comedy tonight!`,
+      btnText:  '*tsk*…Neeeeaaahhh',
+      scheduleTitle: 'Chingona Comedy — Upcoming Dates',
+      marqueeText: 'CHINGONA COMEDY',
+      theme:    'theme-chingona',
+      shareUrl: 'https://www.mindtwistcomedy.com/chingona',
+      images: [
+        'https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Chi_Mural.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/4/4e/1964_Chevrolet_Impala_Gypsy_Rose.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/9/90/Quiosco_del_Jard%C3%ADn_de_San_Marcos_con_decoraciones_para_la_feria_02.jpg',
+      ],
+    },
+    default: {
+      tag:      'MindTwistComedy',
+      title:    'MIND<br><span>TWIST</span>',
+      desc:     'Live stand-up. Multiple brands. One place to get tickets.',
+      btnText:  'See Upcoming Shows',
+      scheduleTitle: 'Upcoming Shows',
+      marqueeText: 'HA HA HA',
+      theme:    null,
+      shareUrl: 'https://www.mindtwistcomedy.com/',
+      images:   [],
+      view:     'home',
+    },
+    tickets: {
+      tag:      'Live Stand-Up Comedy',
+      title:    'GET<br><span>TICKETS</span><br>HERE',
+      desc:     `Your go-to destination for live comedy! Browse all upcoming shows and grab your seats before they sell out!`,
+      btnText:  'See Upcoming Shows',
+      scheduleTitle: 'Upcoming Shows',
+      marqueeText: 'HA HA HA',
+      theme:    null,
+      shareUrl: 'https://www.mindtwistcomedy.com/tickets',
+      images:   [],
+    },
+    home: {
+      tag:      'MindTwistComedy',
+      title:    'MIND<br><span>TWIST</span>',
+      desc:     'Live stand-up. Multiple brands. One place to get tickets.',
+      btnText:  'See Upcoming Shows',
+      scheduleTitle: 'Upcoming Shows',
+      marqueeText: 'HA HA HA',
+      theme:    null,
+      shareUrl: 'https://www.mindtwistcomedy.com/',
+      images:   [],
+      view:     'home',
+    },
+    tipjar: {
+      tag:      'Support MindTwistComedy',
+      title:    'TIP<br><span>JAR</span>',
+      desc:     'Enjoying the shows? Leave a tip!',
+      btnText:  'Tip Jar',
+      scheduleTitle: 'Tip Jar',
+      marqueeText: 'HA HA HA',
+      theme:    null,
+      shareUrl: 'https://www.mindtwistcomedy.com/tipjar',
+      images:   [],
+      view:     'tipjar',
+    },
+  };
+
+  const URL_TAG = new URLSearchParams(window.location.search).get('tag')?.toLowerCase().trim() || null;
+  const brand   = BRAND_CONFIG[URL_TAG] || BRAND_CONFIG.default;
+
+  // ── VIEW SWITCHING ──────────────────────────────────────
+  function activateView(viewName) {
+    document.getElementById('view-home').classList.toggle('active', viewName === 'home');
+    document.getElementById('view-schedule').classList.toggle('active', viewName === 'schedule');
+    document.getElementById('view-tipjar').classList.toggle('active', viewName === 'tipjar');
+    const header = document.querySelector('.site-header');
+    const footer = document.getElementById('site-footer');
+    if (header) header.style.display = viewName === 'home' ? 'none' : '';
+    if (footer) footer.style.display = viewName === 'home' ? 'none' : '';
+    if (viewName === 'home') {
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+    }
+  }
+
+  // Show the EPK section only for brands with epk: true
+  function toggleEpk(b) {
+    document.getElementById('epk').hidden = !b.epk;
+    if (b.epk) { loadCredits(); return; }
+    // Stop EPK videos when leaving the page
+    document.getElementById('epk-woai').pause();
+    document.getElementById('epk-youtube').contentWindow?.postMessage(
+      JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), 'https://www.youtube.com');
+  }
+
+  const currentView = brand.view || 'schedule';
+  activateView(currentView);
+
+  if (brand.theme) document.body.classList.add(brand.theme);
+
+  if (currentView === 'schedule') {
+    document.getElementById('hero-tag').textContent        = brand.tag;
+    document.getElementById('hero-title').innerHTML        = brand.title;
+    document.getElementById('hero-desc').textContent       = brand.desc;
+    document.getElementById('hero-btn-text').textContent   = brand.btnText;
+    document.getElementById('schedule-title').textContent  = brand.scheduleTitle;
+  }
+
+  const MARQUEE_LOGO  = 'https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/3c5bb56af430ed005e52416d7535672311cf9f7b/posters/Mindy.svg';
+  const MARQUEE_COPIES = 30;
+
+  const marqueeTrack = document.getElementById('marquee-track');
+  const marqueeItem  = `<div class="marquee-item">${brand.marqueeText}<img class="marquee-separator" src="${MARQUEE_LOGO}" alt="" aria-hidden="true" /></div>`;
+  const singleSet    = Array(MARQUEE_COPIES).fill(marqueeItem).join('');
+  marqueeTrack.innerHTML = singleSet + singleSet;
+
+  const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQpXOrXHP-TEW7S19r-BSy_pyoXMnwyxhSy7nwjExY0Cvvsbf3K0SlWOXjsdbmbuM8wAB9csOhE1WB8/pub?output=csv';
+  const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+
+  // Rows with an empty requiredCol are skipped
+  function parseCSV(text, requiredCol = 'Date') {
+    const lines = text.trim().split('\n');
+    const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+    return lines.slice(1).map(line => {
+      const cols = [];
+      let cur = '', inQuotes = false;
+      for (const ch of line) {
+        if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === ',' && !inQuotes) { cols.push(cur.trim()); cur = ''; }
+        else { cur += ch; }
+      }
+      cols.push(cur.trim());
+      return Object.fromEntries(
+        headers.map((h, i) => [h, (cols[i] ?? '').replace(/^"|"$/g, '').trim()])
+      );
+    }).filter(row => row[requiredCol]);
+  }
+
+  function normalizeDate(dateStr) {
+    if (!dateStr) return new Date(0);
+    if (dateStr.includes('/')) {
+      const [m, d, y] = dateStr.split('/').map(Number);
+      return new Date(y, m - 1, d);
+    }
+    const [y, m, d] = dateStr.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+
+  function formatDate(dateStr) {
+    const date = normalizeDate(dateStr);
+    return {
+      display: `${MONTHS[date.getMonth()]} ${String(date.getDate()).padStart(2, '0')}`,
+      day: DAYS[date.getDay()]
+    };
+  }
+
+  // ── PHONE NUMBER DETECTION (TicketURL column) ────────────
+  // Returns { digits, display } if the value is a phone number, else null.
+  function parsePhone(value) {
+    const v = (value || '').trim();
+    if (!v || /^(https?:|www\.)/i.test(v)) return null;
+    if (!/^[\d\s().+\-]+$/.test(v)) return null;
+    let digits = v.replace(/\D/g, '');
+    if (digits.length === 11 && digits.startsWith('1')) digits = digits.slice(1);
+    if (digits.length !== 10) return null;
+    return {
+      digits,
+      display: `${digits.slice(0,3)}-${digits.slice(3,6)}-${digits.slice(6)}`,
+    };
+  }
+
+  const IS_TOUCH = window.matchMedia('(pointer: coarse)').matches;
+
+  // On desktop, Call/Text links copy the number instead of opening a dialer
+  function phoneAction(e, el) {
+    if (IS_TOUCH) return;
+    e.preventDefault();
+    copyToClipboard(el.dataset.number).then(() => {
+      const orig = el.textContent;
+      el.textContent = 'Copied!';
+      setTimeout(() => { el.textContent = orig; }, 2000);
+    });
+  }
+
+  let current = 0, total = 0, autoTimer = null;
+
+  function goTo(n) {
+    const allSlides = document.querySelectorAll('.carousel-slide');
+    const allDots   = document.querySelectorAll('.dot');
+    if (!allSlides.length || total < 2) return;
+    allSlides[current].classList.remove('active');
+    current = (n + total) % total;
+    allSlides[current].classList.add('active');
+    document.getElementById('slides').style.transform = `translateX(-${current * 100}%)`;
+    allDots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  document.getElementById('next').addEventListener('click', () => goTo(current + 1));
+  document.getElementById('prev').addEventListener('click', () => goTo(current - 1));
+
+  function renderShows(shows) {
+    const container = document.getElementById('shows-container');
+
+    if (!shows.length) {
+      container.innerHTML = '<div class="status">No upcoming shows right now — check back soon!</div>';
+      reportAfterSettle(500);
+      return;
+    }
+
+    const grid = document.createElement('div');
+    grid.className = 'shows-grid';
+
+    shows.forEach((show, i) => {
+      const { display, day } = formatDate(show.Date);
+      const isSoldOut = (show.TicketURL || '').trim().toLowerCase() === 'soldout';
+      const phone     = isSoldOut ? null : parsePhone(show.TicketURL);
+
+      let ticketHtml;
+      if (isSoldOut) {
+        ticketHtml = '<span class="badge-soldout">Sold Out</span>';
+      } else if (phone) {
+        ticketHtml = `
+          <div class="ticket-phone">
+            <span class="ticket-phone-label">Call / Text</span>
+            <span class="ticket-phone-number">${phone.display}</span>
+            <div class="ticket-phone-actions">
+              <a class="btn-phone" href="tel:+1${phone.digits}" data-number="${phone.display}" onclick="phoneAction(event,this)">Call</a>
+              <a class="btn-phone" href="sms:+1${phone.digits}" data-number="${phone.display}" onclick="phoneAction(event,this)">Text</a>
+            </div>
+          </div>`;
+      } else {
+        ticketHtml = `<a class="btn-ticket" href="${show.TicketURL}" target="_blank" rel="noopener">Get Tickets</a>`;
+      }
+
+      const row = document.createElement('div');
+      row.className = 'show-row';
+      row.style.animationDelay = `${i * 0.06}s`;
+
+      row.innerHTML = `
+        <div class="show-date">
+          <div class="show-date-month">${display.split(' ')[0]}</div>
+          <div class="show-date-day">${display.split(' ')[1]}</div>
+          <div class="show-date-weekday">${day}</div>
+        </div>
+        <div class="show-info">
+          <h3>${show.Title || ''}</h3>
+          <p>${show.Showtime || ''}</p>
+          <div class="show-venue-inline">
+            <strong>${show.Venue || ''}</strong>
+            ${show['City • ST'] || ''}
+          </div>
+        </div>
+        <div class="show-venue">
+          <strong>${show.Venue || ''}</strong>
+          ${show['City • ST'] || ''}
+        </div>
+        ${ticketHtml}
+      `;
+      grid.appendChild(row);
+    });
+
+    container.innerHTML = '';
+    container.appendChild(grid);
+    reportHeight();
+    reportAfterSettle(100);
+    reportAfterSettle(500);
+    reportAfterSettle(1500);
+    reportAfterSettle(3000);
+  }
+
+  let cachedShows = null;
+
+  async function loadShowsWithTag(tag) {
+    const container = document.getElementById('shows-container');
+    container.innerHTML = '<div class="status"><div class="spinner"></div>Loading shows...</div>';
+    try {
+      if (!cachedShows) {
+        const res = await fetch(SHEET_CSV_URL);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        cachedShows = parseCSV(text);
+      }
+      // Hide past shows; a show stays listed through the end of its date
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const filtered = cachedShows.filter(show => {
+        if (normalizeDate(show.Date) < today) return false;
+        if (!tag || tag === 'tickets') return true;
+        const raw = (show.Tag || '').trim();
+        if (!raw) return true;
+        return raw.split(',').map(t => t.toLowerCase().trim()).includes(tag);
+      }).sort((a, b) => normalizeDate(a.Date) - normalizeDate(b.Date));
+      const newBrand = BRAND_CONFIG[tag] || BRAND_CONFIG.default;
+      buildCarouselForBrand(newBrand, filtered);
+      renderShows(filtered);
+    } catch (err) {
+      console.error('Sheet load error:', err);
+      container.innerHTML = '<div class="status">Couldn\'t load shows. Make sure the sheet is published as CSV.</div>';
+      reportAfterSettle(500);
+    }
+  }
+
+  // ── EPK CREDITS (IrmasCredits tab, shown in sheet order) ──
+  const CREDITS_CSV_URL = SHEET_CSV_URL.replace('?output=csv', '?gid=73865766&single=true&output=csv');
+  let creditsLoaded = false;
+
+  async function loadCredits() {
+    if (creditsLoaded) return;
+    creditsLoaded = true;
+    try {
+      const res = await fetch(CREDITS_CSV_URL);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const credits = parseCSV(await res.text(), 'Venue/Festival Name');
+      const items = credits.map(c => {
+        const item   = document.createElement('div');
+        const venue  = document.createElement('div');
+        const detail = document.createElement('div');
+        item.className   = 'epk-credit';
+        venue.className  = 'epk-credit-venue';
+        detail.className = 'epk-credit-detail';
+        venue.textContent  = c['Venue/Festival Name'];
+        detail.textContent = [[c.City, c.State].filter(Boolean).join(', '), c.Year].filter(Boolean).join(' · ');
+        item.append(venue, detail);
+        return item;
+      });
+      document.getElementById('epk-credits-grid').replaceChildren(...items);
+      document.getElementById('epk-credits').hidden = !items.length;
+      reportAfterSettle(100);
+    } catch (err) {
+      creditsLoaded = false;
+      console.error('Credits load error:', err);
+    }
+  }
+
+  async function loadShows() {
+    loadShowsWithTag(URL_TAG);
+  }
+
+  function buildCarouselForBrand(b, shows) {
+    const slidesEl = document.getElementById('slides');
+    const dotsEl   = document.getElementById('dots');
+    const navEl    = document.getElementById('carousel-nav');
+
+    let slideItems = [];
+    if (b.images && b.images.length > 0) {
+      slideItems = b.images.map(url => ({ imgUrl: url, label: '', linkUrl: '' }));
+    } else {
+      const posterShows = shows.filter(s => s.PosterURL && s.PosterURL.trim() !== '');
+      slideItems = posterShows.map(s => {
+        const t = (s.TicketURL || '').trim();
+        const noLink = t.toLowerCase() === 'soldout' || parsePhone(t);
+        return {
+          imgUrl:  s.PosterURL.trim(),
+          label:   s.CarouselLabel ? s.CarouselLabel.trim() : '',
+          linkUrl: noLink ? '' : t,
+        };
+      });
+    }
+
+    if (!slideItems.length) {
+      slidesEl.innerHTML = `<div class="carousel-slide active"><div class="carousel-slide-inner" style="background:#111;"><div style="color:rgba(255,255,255,0.12);font-size:0.8rem;letter-spacing:0.1em;text-align:center;padding:2rem;">No images available</div></div></div>`;
+      dotsEl.innerHTML = ''; navEl.style.display = 'none';
+      total = 1; current = 0; return;
+    }
+
+    total = slideItems.length; current = 0;
+    slidesEl.innerHTML = slideItems.map((slide, i) => {
+      const hasLink = slide.linkUrl !== '';
+      return `<div class="carousel-slide${i === 0 ? ' active' : ''}"><div class="carousel-slide-inner"><img class="slide-img" src="${slide.imgUrl}" alt="Show image" />${hasLink ? `<span class="slide-cta">Get Tickets →</span>` : ''}${slide.label ? `<div class="slide-label">${slide.label}</div>` : ''}${hasLink ? `<a class="slide-link" href="${slide.linkUrl}" target="_blank" rel="noopener" aria-label="Get tickets"></a>` : ''}</div></div>`;
+    }).join('');
+    document.getElementById('slides').style.transform = 'translateX(0)';
+
+    if (total > 1) {
+      dotsEl.innerHTML = slideItems.map((_, i) => `<div class="dot${i === 0 ? ' active' : ''}" data-i="${i}"></div>`).join('');
+      dotsEl.querySelectorAll('.dot').forEach(d => d.addEventListener('click', () => goTo(+d.dataset.i)));
+      navEl.style.display = '';
+    } else { dotsEl.innerHTML = ''; navEl.style.display = 'none'; }
+
+    if (autoTimer) clearInterval(autoTimer);
+    if (total > 1) autoTimer = setInterval(() => goTo(current + 1), 4000);
+  }
+
+  // ── SHARE BUTTON ───────────────────────────────────────────
+  const shareBtn = document.getElementById('share-btn');
+  let currentShareUrl = brand.shareUrl || 'https://www.mindtwistcomedy.com/tickets';
+
+  shareBtn.addEventListener('click', () => {
+    copyToClipboard(currentShareUrl).then(() => {
+      shareBtn.closest('.btn-share-wrap').classList.add('copied');
+      setTimeout(() => shareBtn.closest('.btn-share-wrap').classList.remove('copied'), 2000);
+    });
+  });
+
+  // ── HEADER BURGER + TAG SWITCHING ─────────────────────────
+  const burger = document.getElementById('header-burger');
+  const drawer = document.getElementById('header-drawer');
+
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    drawer.classList.toggle('open');
+  });
+
+  drawer.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      burger.classList.remove('open');
+      drawer.classList.remove('open');
+    });
+  });
+
+  function setActiveTag(tag) {
+    const url = new URL(window.location.href);
+    if (tag) { url.searchParams.set('tag', tag); }
+    else { url.searchParams.delete('tag'); }
+    window.history.replaceState({}, '', url);
+
+    const newTag = tag || null;
+    const newBrand = BRAND_CONFIG[newTag] || BRAND_CONFIG.default;
+    const newView = newBrand.view || 'schedule';
+
+    activateView(newView);
+    toggleEpk(newBrand);
+    document.body.className = newBrand.theme || '';
+    currentShareUrl = newBrand.shareUrl || 'https://www.mindtwistcomedy.com/tickets';
+
+    if (newView === 'schedule') {
+      document.getElementById('hero-tag').textContent       = newBrand.tag;
+      document.getElementById('hero-title').innerHTML       = newBrand.title;
+      document.getElementById('hero-desc').textContent      = newBrand.desc;
+      document.getElementById('hero-btn-text').textContent  = newBrand.btnText;
+      document.getElementById('schedule-title').textContent = newBrand.scheduleTitle;
+      const newItem = `<div class="marquee-item">${newBrand.marqueeText}<img class="marquee-separator" src="${MARQUEE_LOGO}" alt="" aria-hidden="true" /></div>`;
+      const newSet  = Array(MARQUEE_COPIES).fill(newItem).join('');
+      document.getElementById('marquee-track').innerHTML = newSet + newSet;
+      loadShowsWithTag(newTag);
+    }
+
+    document.querySelectorAll('.header-nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tag === (tag || ''));
+    });
+
+    burger.classList.remove('open');
+    drawer.classList.remove('open');
+  }
+
+  document.querySelectorAll('.header-nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => setActiveTag(btn.dataset.tag));
+  });
+
+  document.querySelectorAll('.header-nav-btn').forEach(btn => {
+    btn.classList.toggle('active', URL_TAG && btn.dataset.tag === URL_TAG);
+  });
+
+  // ── HOMEPAGE VIEW JS ──────────────────────────────────────
+  function initHomeView() {
+    const hpCursor = document.getElementById('hp-cursor');
+    if (hpCursor) {
+      document.addEventListener('mousemove', e => {
+        hpCursor.style.left = e.clientX + 'px';
+        hpCursor.style.top  = e.clientY + 'px';
+      });
+    }
+
+    const navLinks = document.querySelectorAll('#hp-nav .nav-link');
+    const featureTitle = document.getElementById('hp-feature-title');
+    const featureDesc  = document.getElementById('hp-feature-desc');
+    const bgDefault    = document.getElementById('bg-default');
+    const defaultTitle = featureTitle ? featureTitle.textContent : '';
+    const defaultDesc  = featureDesc  ? featureDesc.textContent  : '';
+    let activeKey = null;
+
+    function showBg(key) {
+      if (activeKey) {
+        document.getElementById('bg-' + activeKey)?.classList.remove('active');
+        document.getElementById('glow-' + activeKey)?.classList.remove('active');
+      }
+      bgDefault?.classList.remove('active');
+      document.getElementById('bg-' + key)?.classList.add('active');
+      document.getElementById('glow-' + key)?.classList.add('active');
+      activeKey = key;
+      const video = document.querySelector('#bg-' + key + ' video');
+      if (video) { video.currentTime = 0; video.play(); }
+    }
+
+    function hideBg() {
+      if (activeKey) {
+        document.getElementById('bg-' + activeKey)?.classList.remove('active');
+        document.getElementById('glow-' + activeKey)?.classList.remove('active');
+      }
+      bgDefault?.classList.add('active');
+      activeKey = null;
+    }
+
+    function setFeature(title, desc) {
+      if (!featureTitle || !featureDesc) return;
+      featureTitle.style.opacity = '0';
+      featureDesc.style.opacity  = '0';
+      setTimeout(() => {
+        featureTitle.textContent = title;
+        featureDesc.textContent  = desc;
+        featureTitle.style.opacity = '1';
+        featureDesc.style.opacity  = '1';
+      }, 200);
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('mouseenter', () => {
+        showBg(link.dataset.key);
+        setFeature(link.dataset.title, link.dataset.desc);
+      });
+      link.addEventListener('mouseleave', () => {
+        hideBg();
+        setFeature(defaultTitle, defaultDesc);
+      });
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        if (link.dataset.tag !== undefined) setActiveTag(link.dataset.tag);
+      });
+    });
+
+    document.querySelectorAll('#view-home [data-tag]').forEach(el => {
+      if (!el.classList.contains('nav-link')) {
+        el.addEventListener('click', e => {
+          e.preventDefault();
+          setActiveTag(el.dataset.tag);
+        });
+      }
+    });
+  }
+
+  initHomeView();
+
+  toggleEpk(brand);
+  if (currentView === 'schedule') loadShows();
+</script>
+
+  <!-- SITE FOOTER -->
+  <footer class="site-footer" id="site-footer">
+    <a class="site-footer-logo" href="#" onclick="event.preventDefault(); setActiveTag('home')">
+      <img src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/posters/White-Clear%202.png" alt="MindTwistComedy" />
+    </a>
+    <div class="site-footer-social">
+      <a class="footer-social-link" href="https://www.tiktok.com/@irmaruiz_mindtwistcomedy" target="_blank" rel="noopener" aria-label="TikTok">
+        <img src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Social%20Media%20Icons/TT_Footer.png" alt="TikTok" />
+      </a>
+      <a class="footer-social-link" href="https://www.facebook.com/mindtwistcomedy" target="_blank" rel="noopener" aria-label="Facebook">
+        <img src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Social%20Media%20Icons/FB_Inta.png" alt="Facebook" />
+      </a>
+      <a class="footer-social-link" href="https://www.youtube.com/channel/UClTURiQjeci0uTH9j263spA?view_as=subscriber" target="_blank" rel="noopener" aria-label="YouTube">
+        <img src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Social%20Media%20Icons/YT_Footer.png" alt="YouTube" />
+      </a>
+      <a class="footer-social-link" href="https://twitter.com/mindtwistcomedy" target="_blank" rel="noopener" aria-label="X (Twitter)">
+        <img src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Social%20Media%20Icons/X_Insta.png" alt="X" />
+      </a>
+      <a class="footer-social-link" href="https://www.snapchat.com/add/mindtwistcomedy" target="_blank" rel="noopener" aria-label="Snapchat">
+        <img src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Social%20Media%20Icons/Snap_Footer.png" alt="Snapchat" />
+      </a>
+      <a class="footer-social-link" href="https://cleverhoaxmedia.github.io/comedy-schedule/PornHug.html" target="_blank" rel="noopener" aria-label="PornHub">
+        <img src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Social%20Media%20Icons/PH_Footer.png" alt="PornHub" />
+      </a>
+      <a class="footer-social-link" href="https://www.instagram.com/irmaruiz_mindtwistcomedy/" target="_blank" rel="noopener" aria-label="Instagram">
+        <img src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Social%20Media%20Icons/Inst_Footer.png" alt="Instagram" />
+      </a>
+      <a class="footer-social-link" href="https://www.linkedin.com/in/irmaruiz/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <img src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Social%20Media%20Icons/LI_Footer.png" alt="LinkedIn" />
+      </a>
+    </div>
+    <span class="site-footer-copy">© <script>document.write(new Date().getFullYear())</script> MindTwistComedy. All rights reserved.</span>
+  </footer>
+
+</body>
+</html>
