@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version 01.00.00 -->
+<!-- Version 02.03.01 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -1301,6 +1301,208 @@
     #view-schedule { display: none; }
     #view-schedule.active { display: block; }
 
+    /* ── EPK (shown only on brands with epk: true) ───────── */
+    .epk {
+      padding: 3rem 3rem 5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .epk [hidden] { display: none; }
+
+    .epk .section-header { margin-bottom: 2.5rem; }
+
+    .epk-block + .epk-block { margin-top: 3.5rem; }
+
+    .epk-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: 2rem;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .epk-intro {
+      max-width: 600px;
+      color: var(--text-dim);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .epk-press-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .epk-card {
+      background: var(--bg-deep);
+      border: 1px solid var(--stroke);
+      border-radius: 12px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      transition: transform 0.2s var(--ease), background 0.2s ease;
+    }
+
+    .epk-card:hover { transform: translateY(-3px); background: var(--bg-mid); }
+
+    .epk-source {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .epk-card h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: 1.8rem;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .epk-card p { color: var(--text-dim); line-height: 1.6; font-size: 0.95rem; }
+
+    .epk-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .epk-link {
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .epk-link:hover { color: var(--accent); }
+
+    .epk-email {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .epk-email:hover { color: var(--accent-hi); }
+
+    .epk-video { border-radius: 12px; overflow: hidden; background: var(--bg-deep); }
+
+    /* Widescreen + vertical video, side by side at equal height */
+    .epk-video-row { display: flex; gap: 1rem; align-items: flex-start; }
+    .epk-video { flex: 1.7778 1 0; min-width: 0; aspect-ratio: 16 / 9; }
+    .epk-video.vertical { flex-grow: 0.5625; aspect-ratio: 9 / 16; }
+    .epk-video iframe, .epk-video video { width: 100%; height: 100%; border: 0; display: block; }
+
+    /* Notable Shows & Credits grid (filled from the IrmasCredits tab) */
+    .epk-credits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--epk-rule);
+      border-radius: 12px;
+      overflow: hidden;
+      --epk-rule: rgba(255,255,255,0.12);
+    }
+
+    .epk-credit {
+      padding: 1.75rem 2rem;
+      border-right: 1px solid var(--epk-rule);
+      border-bottom: 1px solid var(--epk-rule);
+      margin: 0 -1px -1px 0;
+      min-width: 0;
+    }
+
+    .epk-credit-venue {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .epk-credit-detail { font-size: 0.75rem; letter-spacing: 0.04em; color: var(--text-dim); }
+
+    /* Credits with a Link: whole box is clickable, icon top right */
+    a.epk-credit {
+      position: relative;
+      display: block;
+      padding-right: 3.25rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .epk-credit-icon {
+      position: absolute;
+      top: 1.6rem; right: 1.5rem;
+      width: 16px; height: 16px;
+      color: var(--text-dim);
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    a.epk-credit:hover { background: var(--bg-mid); }
+    a.epk-credit:hover .epk-credit-icon { color: var(--accent); transform: translate(2px, -2px); }
+    a.epk-credit:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+
+    /* Clubs: simple list under the credits grid */
+    .epk-subheading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--text);
+      margin: 2rem 0 0.75rem;
+    }
+
+    .epk-clubs-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 2rem;
+    }
+
+    .epk-clubs-list li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--stroke);
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--text);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .epk-clubs-list span { display: block; font-size: 0.75rem; color: var(--text-dim); }
+
+    @media (max-width: 768px) {
+      .epk { padding: 2rem 1.5rem 3.5rem; }
+      .epk-press-grid { grid-template-columns: 1fr; }
+      .epk-credits-grid, .epk-clubs-list { grid-template-columns: repeat(2, 1fr); }
+      .epk-video-row { flex-direction: column; align-items: center; }
+      .epk-video { flex: none; width: 100%; }
+      .epk-video.vertical { max-width: 320px; }
+    }
+
+    @media (max-width: 480px) {
+      .epk { padding: 1.5rem 1rem 3rem; }
+      .epk-card h4 { font-size: 1.5rem; }
+      .epk-credits-grid, .epk-clubs-list { grid-template-columns: 1fr; }
+      .epk-credit { padding: 1.25rem 1.5rem; }
+      .epk-credit-icon { top: 1.2rem; }
+    }
+
     /* ══ TIP JAR VIEW ════════════════════════════════════════ */
     #view-tipjar { display: none; }
     #view-tipjar.active { display: block; }
@@ -1979,6 +2181,70 @@
         </div>
       </div>
     </section>
+
+    <!-- EPK (Irma page only) -->
+    <section class="epk" id="epk" hidden>
+      <div class="section-header">
+        <h2 class="section-title">EPK</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <!-- PRESS -->
+      <div class="epk-block" id="epk-press">
+        <h3 class="epk-heading">Press</h3>
+        <p class="epk-intro">Our growing archive of press mentions, articles, and features about MindTwistComedy.</p>
+        <div class="epk-press-grid">
+          <article class="epk-card">
+            <div class="epk-source">MYSA</div>
+            <h4>San Antonio comedian Irma Ruiz blends Mexican Loteria, humor on stage</h4>
+            <p>LOL Comedy Club is bringing game night to San Antonio.</p>
+            <div class="epk-card-footer">
+              <span>Sep 26, 2025</span>
+              <a class="epk-link" href="https://www.mysanantonio.com/entertainment/article/irma-ruiz-comedian-san-antonio-21063216.php" target="_blank" rel="noopener">Visit →</a>
+            </div>
+          </article>
+          <article class="epk-card">
+            <div class="epk-source">San Antonio Current</div>
+            <h4>Educators will go off book in Teachers Gone Bad</h4>
+            <p>Think of the worst teacher you had as a kid...</p>
+            <div class="epk-card-footer">
+              <span>Mar 11, 2022</span>
+              <a class="epk-link" href="https://www.sacurrent.com/arts/educators-will-go-off-book-in-teachers-gone-bad-comedy-show-at-san-antonios-lol-comedy-club-28385510/" target="_blank" rel="noopener">Open →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- VIDEO: add class "vertical" for 9:16 clips -->
+      <div class="epk-block" id="epk-video">
+        <h3 class="epk-heading">Video</h3>
+        <div class="epk-video-row">
+          <div class="epk-video">
+            <iframe id="epk-youtube" src="https://www.youtube.com/embed/xZOa4rr1YZ8?start=177&amp;enablejsapi=1&amp;playsinline=1" title="Video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          </div>
+          <div class="epk-video vertical">
+            <video id="epk-woai" src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/main/TeachersGoneBad%20at%20WOAI.mp4#t=0.001" controls playsinline preload="metadata" aria-label="Teachers Gone Bad at WOAI"></video>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTABLE SHOWS & CREDITS: grid from the IrmasCredits tab, clubs from their own tab; empty parts stay hidden -->
+      <div class="epk-block" id="epk-credits" hidden>
+        <h3 class="epk-heading">Notable Shows &amp; Credits</h3>
+        <div class="epk-credits-grid" id="epk-credits-grid" hidden></div>
+        <div id="epk-clubs" hidden>
+          <h4 class="epk-subheading">Other Appearances</h4>
+          <ul class="epk-clubs-list" id="epk-clubs-list"></ul>
+        </div>
+      </div>
+
+      <!-- PRESS CONTACT -->
+      <div class="epk-block" id="epk-contact">
+        <h3 class="epk-heading">Press Contact</h3>
+        <p class="epk-intro" style="margin-bottom:0.5rem;">For inquiries, interviews, or to share coverage:</p>
+        <a class="epk-email" href="mailto:mindtwistcomedy@gmail.com">mindtwistcomedy@gmail.com</a>
+      </div>
+    </section>
   </div><!-- /view-schedule -->
 
   <!-- TIP JAR VIEW -->
@@ -1986,7 +2252,7 @@
     <section class="tipjar-section">
       <div class="tipjar-eyebrow">Support MindTwistComedy</div>
       <h1 class="tipjar-title">TIP <span>JAR</span></h1>
-      <p class="tipjar-desc">Enjoyed the show? Grabbbing some swag at the merch stand? Every dollar helps keep this stage humming, thank you! ♥ </p>
+      <p class="tipjar-desc">Enjoyed the show? Grabbing some swag at the merch stand? Every dollar helps keep this stage humming, thank you! ♥ </p>
 
       <div class="tipjar-grid">
 
@@ -2248,6 +2514,7 @@
       marqueeText: 'HA HA HA',
       theme:    null,
       shareUrl: 'https://www.mindtwistcomedy.com/irma',
+      epk:      true,
       images: [
         'https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Irma1.jpg',
         'https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Irma2.png',
@@ -2272,7 +2539,7 @@
     bingo: {
       tag:      'Not Your Average Bingo Night',
       title:    'LOTERÍA<br><span>COMEDY</span>',
-      desc:     `Cards. Comedy. Chaos. The caller's got jokes, the comedians are wilder, and the crowd gets loud! Come play a round and talk some trash. Somebody's gonna win, somebody's gonna lose, everybody's gonna laugh.'
+      desc:     `Cards. Comedy. Chaos. The caller's got jokes, the comedians are wilder, and the crowd gets loud! Come play a round and talk some trash. Somebody's gonna win, somebody's gonna lose, everybody's gonna laugh.
 
 Is it a show? Or is it a party? Por qué no los dos? `,
       btnText:  'Play Along',
@@ -2373,6 +2640,16 @@ Chingona Comedy brings some of the funniest women working today to talk real sh*
     }
   }
 
+  // Show the EPK section only for brands with epk: true
+  function toggleEpk(b) {
+    document.getElementById('epk').hidden = !b.epk;
+    if (b.epk) { loadCredits(); return; }
+    // Stop EPK videos when leaving the page
+    document.getElementById('epk-woai').pause();
+    document.getElementById('epk-youtube').contentWindow?.postMessage(
+      JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), 'https://www.youtube.com');
+  }
+
   const currentView = brand.view || 'schedule';
   activateView(currentView);
 
@@ -2398,7 +2675,8 @@ Chingona Comedy brings some of the funniest women working today to talk real sh*
   const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 
-  function parseCSV(text) {
+  // Rows with an empty requiredCol are skipped
+  function parseCSV(text, requiredCol = 'Date') {
     const lines = text.trim().split('\n');
     const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
     return lines.slice(1).map(line => {
@@ -2413,7 +2691,7 @@ Chingona Comedy brings some of the funniest women working today to talk real sh*
       return Object.fromEntries(
         headers.map((h, i) => [h, (cols[i] ?? '').replace(/^"|"$/g, '').trim()])
       );
-    }).filter(row => row.Date);
+    }).filter(row => row[requiredCol]);
   }
 
   function normalizeDate(dateStr) {
@@ -2560,7 +2838,11 @@ Chingona Comedy brings some of the funniest women working today to talk real sh*
         const text = await res.text();
         cachedShows = parseCSV(text);
       }
+      // Hide past shows; a show stays listed through the end of its date
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
       const filtered = cachedShows.filter(show => {
+        if (normalizeDate(show.Date) < today) return false;
         if (!tag || tag === 'tickets') return true;
         const raw = (show.Tag || '').trim();
         if (!raw) return true;
@@ -2574,6 +2856,76 @@ Chingona Comedy brings some of the funniest women working today to talk real sh*
       container.innerHTML = '<div class="status">Couldn\'t load shows. Make sure the sheet is published as CSV.</div>';
       reportAfterSettle(500);
     }
+  }
+
+  // ── EPK CREDITS + CLUBS (Google Sheet tabs, shown in sheet order) ──
+  const sheetTabUrl = gid => SHEET_CSV_URL.replace('?output=csv', `?gid=${gid}&single=true&output=csv`);
+  const CREDITS_CSV_URL = sheetTabUrl('73865766');
+  const CLUBS_CSV_URL   = sheetTabUrl('545116939');
+  const VENUE_COL = 'Venue/Festival Name';
+  const LINK_ICON = '<svg class="epk-credit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>';
+  const epkLoaded = {};
+
+  const cityState = row => [row.City, row.State].filter(Boolean).join(', ');
+
+  // Accepts full web addresses and www. addresses; anything else means no link
+  function cleanLink(value) {
+    const v = (value || '').trim();
+    if (/^https?:\/\//i.test(v)) return v;
+    return /^www\./i.test(v) ? 'https://' + v : '';
+  }
+
+  function textEl(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    el.textContent = text;
+    return el;
+  }
+
+  function buildCredit(row) {
+    const link = cleanLink(row.Link);
+    const item = document.createElement(link ? 'a' : 'div');
+    item.className = 'epk-credit';
+    item.append(
+      textEl('div', 'epk-credit-venue', row[VENUE_COL]),
+      textEl('div', 'epk-credit-detail', [cityState(row), row.Year].filter(Boolean).join(' · '))
+    );
+    if (link) {
+      item.href = link;
+      item.target = '_blank';
+      item.rel = 'noopener';
+      item.insertAdjacentHTML('beforeend', LINK_ICON);
+    }
+    return item;
+  }
+
+  function buildClub(row) {
+    const item = textEl('li', '', row[VENUE_COL]);
+    if (cityState(row)) item.append(textEl('span', '', cityState(row)));
+    return item;
+  }
+
+  // Fills listId from a sheet tab and reveals wrapId when there is something to show
+  async function loadEpkList(url, build, listId, wrapId) {
+    if (epkLoaded[listId]) return;
+    epkLoaded[listId] = true;
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const items = parseCSV(await res.text(), VENUE_COL).map(build);
+      document.getElementById(listId).replaceChildren(...items);
+      document.getElementById(wrapId).hidden = !items.length;
+      if (items.length) document.getElementById('epk-credits').hidden = false;
+      reportAfterSettle(100);
+    } catch (err) {
+      epkLoaded[listId] = false;
+      console.error('EPK list load error:', err);
+    }
+  }
+
+  function loadCredits() {
+    loadEpkList(CREDITS_CSV_URL, buildCredit, 'epk-credits-grid', 'epk-credits-grid');
+    loadEpkList(CLUBS_CSV_URL, buildClub, 'epk-clubs-list', 'epk-clubs');
   }
 
   async function loadShows() {
@@ -2662,6 +3014,7 @@ Chingona Comedy brings some of the funniest women working today to talk real sh*
     const newView = newBrand.view || 'schedule';
 
     activateView(newView);
+    toggleEpk(newBrand);
     document.body.className = newBrand.theme || '';
     currentShareUrl = newBrand.shareUrl || 'https://www.mindtwistcomedy.com/tickets';
 
@@ -2772,6 +3125,7 @@ Chingona Comedy brings some of the funniest women working today to talk real sh*
 
   initHomeView();
 
+  toggleEpk(brand);
   if (currentView === 'schedule') loadShows();
 </script>
 
@@ -2806,7 +3160,7 @@ Chingona Comedy brings some of the funniest women working today to talk real sh*
         <img src="https://raw.githubusercontent.com/cleverhoaxmedia/comedy-schedule/refs/heads/main/GenImages/Social%20Media%20Icons/LI_Footer.png" alt="LinkedIn" />
       </a>
     </div>
-    <span class="site-footer-copy">© 2025 MindTwistComedy. All rights reserved.</span>
+    <span class="site-footer-copy">© <script>document.write(new Date().getFullYear())</script> MindTwistComedy. All rights reserved.</span>
   </footer>
 
 </body>
